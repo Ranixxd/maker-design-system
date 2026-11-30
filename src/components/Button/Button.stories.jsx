@@ -35,9 +35,10 @@ export default {
 - 예: 카톡테마 메이커 템플릿 첫 화면의 공식 템플릿 [더보기]. Title의 action에 href를 준다(Title이 Button에 그대로 넘긴다). 사이트 안에서 공식 페이지로 가는 길이 이 링크다
 
 **상태 규칙**
-- \`disabled\` — 조건 불만족으로 트리거 불가한 상태. 개체 불투명도(opacity 0.4)로 표현.
+- \`disabled\` — 조건 불만족으로 트리거 불가한 상태. 개체 불투명도(opacity 0.5)로 표현.
 - \`loading\` — 버튼을 눌러 부른 기능이 바로 끝나지 않으면, 누른 그 버튼이 로딩 상태가 된다 (예: 삭제 버튼 클릭 → 삭제 호출이 지연됨 → 삭제 버튼이 로딩). submit에만 쓰는 것이 아니다 (2026-09-11에 넓혔다).
-  - 로딩 중에는 레이블이 사라지고 스피너만 돈다. 로딩 상태에 집중하게 하려는 것이다. 레이블은 투명하게 자리만 남아서 버튼 너비는 그대로다.
+  - 기본은 레이블이 사라지고 스피너만 돈다. 금방 끝나는 로딩에 쓴다. 로딩 상태에 집중하게 하려는 것이다. 레이블은 투명하게 자리만 남아서 버튼 너비는 그대로다.
+  - 로딩이 길어 이탈할 수 있으면, 하는 일을 레이블로 함께 보여 준다(스피너+레이블). \`loadingText\`에 하는 일을 준다(예: "공유 링크 만드는 중"). 스피너가 글자 왼쪽에 서고, 그림(\`image\`)은 숨는다. 버튼 너비는 레이블과 로딩 글자 중 긴 쪽에 맞춰 로딩 전후로 같다.
   - 다중 클릭을 막는다.
   - \`disabled\`와 같이 흐리게 보인다(2026-10-23 사용자). 로딩도 누를 수 없는 상태라 보기에도 비활성으로 읽혀야 한다.
 
@@ -53,7 +54,7 @@ export default {
 - **PNG를 권장한다.** 배경이 투명해야 버튼 색 위에 자연스럽게 얹힌다. JPG는 배경이 네모로 남는다.
 - 선명하게 보이도록 **표시 높이의 3배 이상**으로 만든다(md면 72px 이상). 너무 큰 원본은 버튼마다 받게 되므로 그보다 훨씬 크게 두지 않는다.
 - 그림에 뜻을 담지 않는다. 뜻은 글자가 전하고, 그림은 낭독기에서 빠진다(\`alt=""\`).
-- 로딩 중에는 글자와 함께 그림도 사라지고 스피너만 돈다.
+- 로딩 중에는 글자와 함께 그림도 사라진다(\`loadingText\`를 줘도 같다).
 
 **배경·테두리 없는 단추는 상태를 글자색으로 보인다 (2026-10-26)**
 - \`neutral\`은 hover·pressed 때 배경 오버레이를 얹지 않고 글자가 한 단씩 옅어진다: \`text-default\` → hover \`text-hover\` → pressed \`text-pressed\`.
@@ -81,11 +82,15 @@ export default {
     },
     disabled: {
       control: 'boolean',
-      description: '조건 불만족 시 트리거 불가 상태. 색상 변경 없이 opacity 0.4로 표현한다.',
+      description: '조건 불만족 시 트리거 불가 상태. 색상 변경 없이 opacity 0.5로 표현한다.',
     },
     loading: {
       control: 'boolean',
       description: '눌러서 부른 기능이 지연되는 동안의 상태. 레이블이 사라지고 스피너만 돈다. 다중 호출 방지.',
+    },
+    loadingText: {
+      control: 'text',
+      description: '로딩이 길어 이탈할 수 있을 때만. 로딩 중 스피너 옆에 하는 일을 보인다.',
     },
     children: {
       control: 'text',
@@ -179,7 +184,7 @@ export const Disabled = {
   parameters: {
     docs: {
       description: {
-        story: '조건 불만족 상태. 색상 변경 없이 opacity 0.4로만 표현한다. hover·pressed 반응 없음.',
+        story: '조건 불만족 상태. 색상 변경 없이 opacity 0.5로만 표현한다. hover·pressed 반응 없음.',
       },
     },
   },
@@ -194,6 +199,28 @@ export const Loading = {
       },
     },
   },
+};
+
+export const LoadingWithText = {
+  name: '로딩 (하는 일 보이기)',
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      description: {
+        story: '로딩이 길어 이탈할 수 있을 때. \`loadingText\`를 주면 스피너 옆에 하는 일이 보인다. 윗줄은 로딩 전, 아랫줄은 로딩 중이다. 너비가 같고, 그림은 로딩 중에 숨는다.',
+      },
+    },
+  },
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)', maxWidth: 360 }}>
+      <Button variant="secondary" size="md" image={giftPng} loadingText="공유 링크 만드는 중" style={{ width: '100%' }}>친구에게 테마 공유하기</Button>
+      <Button variant="secondary" size="md" image={giftPng} loadingText="공유 링크 만드는 중" loading style={{ width: '100%' }}>친구에게 테마 공유하기</Button>
+      <div style={{ display: 'flex', gap: 'var(--spacing-2)' }}>
+        <Button variant="primary" size="sm" loadingText="공유 링크 만드는 중">링크 만들기</Button>
+        <Button variant="primary" size="sm" loadingText="공유 링크 만드는 중" loading>링크 만들기</Button>
+      </div>
+    </div>
+  ),
 };
 
 export const AllVariants = {
