@@ -4,7 +4,7 @@ import Popover from '../Popover/index.js';
 import ColorPickerPopup from '../ColorPickerPopup/index.js';
 import MenuItem from '../MenuItem/index.js';
 import Icon from '../Icon/index.js';
-import { tileFillClass } from '../SelectTile/index.js';
+import { tileCoverClass } from '../SelectTile/index.js';
 import styles from './ColorPalette.module.css';
 
 /* 사진 칸. 누르면 칸 위로 메뉴가 펴지고, 고르면 메뉴를 닫은 뒤 그 항목의 할 일을 부른다.
@@ -15,7 +15,7 @@ function PhotoTile({ src, selected, loading, label, menu, size }) {
       trigger={(
         <SelectTile size={size} label={label} selected={!!selected} aria-busy={loading || undefined}>
           {loading ? <span className={styles.spin} aria-hidden="true" />
-            : src ? <img className={tileFillClass} src={src} alt="" draggable={false} /> : <Icon name="ImagePlus" size="sm" />}
+            : src ? <img className={tileCoverClass} src={src} alt="" draggable={false} /> : <Icon name="ImagePlus" size="sm" />}
         </SelectTile>
       )}>
       {(close) => menu.map((m) => (

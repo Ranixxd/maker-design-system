@@ -66,7 +66,7 @@ export { RadioGroup, Radio } from './components/Radio/index.js';
 export { Checkbox } from './components/Checkbox/index.js';
 export { Switch } from './components/Switch/index.js';
 /* 타일과 그 안에 담는 견본. 견본은 타일 안에서만 뜻이 있다 */
-export { default as SelectTile, tileFillClass } from './components/SelectTile/index.js';
+export { default as SelectTile, tileFillClass, tileCoverClass } from './components/SelectTile/index.js';
 /* 격자와 그 칸. 칸은 격자 안에서만 뜻이 있다 */
 export { SelectGrid, SelectGridItem } from './components/SelectGrid/index.js';
 export { ToastProvider, useToast } from './components/Toast/index.js';

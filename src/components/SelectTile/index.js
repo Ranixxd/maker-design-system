@@ -1,1 +1,1 @@
-export { default, tileFillClass } from './SelectTile';
+export { default, tileFillClass, tileCoverClass } from './SelectTile';

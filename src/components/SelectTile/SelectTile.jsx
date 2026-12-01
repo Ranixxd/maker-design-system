@@ -37,5 +37,8 @@ const SelectTile = forwardRef(function SelectTile({
 
 export default SelectTile;
 
-/* 칸을 채우는 그림(사진·그림 미리보기)에 준다. 그림이 칸 안에 다 보인다 */
+/* 둘레가 투명한 그림(스티커, 말풍선 모양 등)에 준다. 칸 여백 안에서 그림이 잘리지 않고 다 보인다 */
 export const tileFillClass = styles.fill;
+
+/* 사진이나 칸 끝까지 그려진 미리보기에 준다. 칸이 여백 없이 꽉 차고, 정사각이 아니면 가장자리가 잘린다 */
+export const tileCoverClass = styles.cover;

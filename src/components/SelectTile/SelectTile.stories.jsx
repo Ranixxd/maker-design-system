@@ -1,5 +1,10 @@
 import { useState } from 'react';
-import SelectTile, { tileFillClass } from './SelectTile';
+import SelectTile, { tileFillClass, tileCoverClass } from './SelectTile';
+
+/* 칸 끝까지 그려진 가로로 긴 사진 견본. 정사각이 아니라 가장자리가 잘리는 것까지 보인다 */
+const PHOTO = (sky, hill) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><rect width="120" height="80" fill="${sky}"/><circle cx="88" cy="24" r="12" fill="#fff4c2"/><path d="M0 80 L0 52 Q30 30 60 50 T120 44 L120 80 Z" fill="${hill}"/></svg>`
+);
 
 const BUBBLE = 'data:image/svg+xml;utf8,' + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><ellipse cx="40" cy="38" rx="34" ry="26" fill="#bfe6ff" stroke="#6cb6e8" stroke-width="4"/></svg>`
@@ -31,7 +36,9 @@ export default {
   칸 둘레 선 안에 견본을 또 두면 상자가 겹겹이 보였고, 그림이 꽉 찬 옆 칸 사이에서 작은 동그라미만 다른 종류로 보였다. 10-12~10-13에는 \`ColorDot\`·\`RainbowDot\`이 있었다
 - 색 직접 고르기: \`fill="rainbow"\`로 칸을 무지개로 채운다. **색을 골라도 무지개 그대로 둔다**(2026-11-21 사용자). 고른 것은 선택 표시(\`selected\`)로만 보인다
 - 투명: \`fill="transparent"\`로 칸을 체크무늬로 채운다(2026-10-13). 바탕 고르기처럼 "아무 색도 안 깐다"를 고를 때. 색 줄(ColorPalette)에서는 \`leading\` 칸으로 맨 앞에 세운다
-- 그림 미리보기: \`<img className={tileFillClass}>\`. 칸 안에 다 보이게 담는다(contain)
+- 사진: \`<img className={tileCoverClass}>\`. 칸 여백을 없애고 사진이 칸을 꽉 채운다(cover, 2026-12-01 사용자). 정사각이 아니면 가장자리가 잘린다.
+  여백이 있으면 사진 둘레에 흰 바탕이 띠로 남아 색 칸과 다른 종류로 보였다. 칸 끝까지 그려진 미리보기(패턴 견본, 효과 미리보기)도 이것이다
+- 둘레가 투명한 그림(스티커, 말풍선 모양): \`<img className={tileFillClass}>\`. 칸 여백 안에 잘리지 않고 다 보이게 담는다(contain)
         `,
       },
     },
@@ -71,6 +78,27 @@ export const Picture = {
             <img className={tileFillClass} src={BUBBLE} alt="" />
           </SelectTile>
         ))}
+      </div>
+    );
+  },
+};
+
+export const Photo = {
+  name: '사진',
+  render: () => {
+    const [on, setOn] = useState(0);
+    const photos = [['#9fd3f5', '#5fae6b'], ['#ffc9a8', '#c46a4a'], ['#2b3a67', '#14213d']];
+    return (
+      <div style={{ display: 'flex', gap: 'var(--spacing-2)', alignItems: 'center' }}>
+        {photos.map(([a, b], i) => (
+          <SelectTile key={i} label={'사진 ' + (i + 1)} selected={on === i} onClick={() => setOn(i)}>
+            <img className={tileCoverClass} src={PHOTO(a, b)} alt="" />
+          </SelectTile>
+        ))}
+        <SelectTile size="sm" label="사진 작게" selected={on === 3} onClick={() => setOn(3)}>
+          <img className={tileCoverClass} src={PHOTO('#ebe3ff', '#7c5cff')} alt="" />
+        </SelectTile>
+        <SelectTile label="색" fill="#dcefff" selected={on === 4} onClick={() => setOn(4)} />
       </div>
     );
   },
