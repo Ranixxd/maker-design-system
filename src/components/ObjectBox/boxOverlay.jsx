@@ -67,7 +67,7 @@ function FlipH() {
     </svg>
   );
 }
-const ICON_NAMES = { eraser: 'Eraser', layerUp: 'LayersArrowUp', layerDown: 'LayersArrowDown', copy: 'Copy', trash: 'Trash2' };
+const ICON_NAMES = { edit: 'Pencil', eraser: 'Eraser', layerUp: 'LayersArrowUp', layerDown: 'LayersArrowDown', copy: 'Copy', trash: 'Trash2' };
 
 /* 도구 줄. 알약, 단추 36, 아이콘 20 */
 export function BoxBar({ actions, onAction, at, label }) {
