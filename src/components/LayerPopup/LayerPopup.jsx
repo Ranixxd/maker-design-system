@@ -61,7 +61,7 @@ export default function LayerPopup({
   headerStart,            // 머리 왼쪽 칸(뒤로 가기·취소처럼 이 창에서 나가는 것)
   headerEnd,              // 머리 오른쪽 칸. 주면 닫기 단추 자리를 이것이 대신한다(이미지 만들기의 [편집 완료])
   children,
-  toolbar,                // 머리 아래 늘 보이는 자리(찾기칸·분류 탭). 스크롤되지 않고 본문만 스크롤된다
+  toolbar,                // 머리 아래 늘 보이는 자리(찾기칸·분류 탭·미리보기). 스크롤되지 않고 본문만 스크롤된다
   footer,                 // 본문 아래에 늘 보이는 자리(주요 단추). 본문만 스크롤된다
   mobileType = 'sheet',   // 'sheet' | 'page'
   /* 넓은 화면(768px 이상)의 모양. 'modal' 가운데 창 | 'page' 화면 전체.
