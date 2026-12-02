@@ -23,3 +23,9 @@ span.badge {
   background: var(--color-bg-accent-subtle);
   color: var(--color-text-accent);
 }
+
+/* 그림 위에 얹는 배지. 어두운 덮개 면이라 어떤 그림 위에서도 흰 글이 읽힌다 */
+.overlay {
+  background: var(--color-bg-overlay);
+  color: var(--color-text-oninverse);
+}
