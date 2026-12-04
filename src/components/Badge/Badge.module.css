@@ -1,6 +1,4 @@
-/* 줄 높이는 글꼴 기본(normal)이다(2026-10-19). 덕꾸 앱 Badge가 줄 높이를 따로 주지 않아 글꼴 기본으로 그리고,
-   웹을 그 높이에 맞췄다. label-xs의 줄 높이(1)를 덮어야 해서 span.badge로 한 단 세게 적는다.
-   Pretendard에서 글자만이면 17px, 이모지가 들면 19px이다 */
+/* text-label-xs의 line-height를 덮으려고 span.badge로 specificity를 높인다 */
 span.badge {
   line-height: normal;
 }
@@ -24,7 +22,6 @@ span.badge {
   color: var(--color-text-accent);
 }
 
-/* 그림 위에 얹는 배지. 어두운 덮개 면이라 어떤 그림 위에서도 흰 글이 읽힌다 */
 .overlay {
   background: var(--color-bg-overlay);
   color: var(--color-text-oninverse);

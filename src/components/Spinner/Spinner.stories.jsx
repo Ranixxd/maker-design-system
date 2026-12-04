@@ -8,20 +8,20 @@ export default {
     docs: {
       description: {
         component: `
-기다리는 자리에 놓는 도는 표시. 글은 띄우지 않는다.
+로딩 중인 영역에 배치하는 회전 인디케이터. 텍스트는 표시하지 않는다.
 
 **크기**
-- \`sm\` 16px: 글자 줄 안의 값 자리
-- \`md\` 24px: 칸이나 판의 가운데
+- \`sm\`: 텍스트 줄 안의 값 영역
+- \`md\`: 타일·셀이나 캔버스의 가운데
 
 **어디에 쓰나**
-- 값 하나, 칸 하나만 기다릴 때 그 자리에 놓는다. 나머지 화면은 계속 쓸 수 있다
-- 판이나 화면 전체를 덮어야 하면 \`LoadingScrim\`을 쓴다
-- 단추를 누른 뒤 기다리면 \`Button\`·\`IconButton\`의 \`loading\`을 쓴다
+- 값 하나, 타일·셀 하나만 기다릴 때 그 영역에 배치한다. 나머지 화면은 계속 쓸 수 있다
+- 캔버스나 화면 전체를 덮어야 하면 \`LoadingScrim\`을 쓴다
+- 버튼을 누른 뒤 기다리면 \`Button\`·\`IconButton\`의 \`loading\`을 쓴다
 
 **규칙**
-- 기다리는 뜻이 둘레에 없으면 \`label\`을 준다. 읽어 주는 기능만 읽는다
-- 값으로 바뀌는 자리는 줄 높이가 흔들리지 않게 쓰는 쪽이 높이를 잡는다
+- 로딩 중이라는 맥락이 주변에 없으면 \`label\`을 준다. 스크린 리더만 읽는다
+- 값으로 바뀌는 영역은 행 높이가 흔들리지 않게 사용처가 높이를 잡는다
         `,
       },
     },
@@ -38,7 +38,7 @@ export const Default = {
 };
 
 export const Small = {
-  name: '작게 (값 자리)',
+  name: '작게 (값 영역)',
   render: () => (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: 280 }}>
       <span className="text-label-md">용량</span>

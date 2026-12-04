@@ -9,27 +9,23 @@ export default {
     docs: {
       description: {
         component: `
-한 자리에서 보는 것을 바꾸는 탭 묶음. 옅은 판 위에서 고른 칸만 흰 알약으로 떠오른다
-(내 테마의 보관한 테마·최근 내보낸 테마, 말풍선 만들기의 늘어나는 곳·글자 자리).
+같은 영역에 표시할 내용을 바꾸는 탭 그룹(내 테마의 보관한 테마·최근 내보낸 테마, 말풍선 만들기의 늘어나는 곳·글자 자리).
 
 **Chip과 가르기**
-- 두셋이 한 줄을 꽉 채워 나눠 갖는다 → **SegmentedControl**
-- 칸이 늘어날 수 있고, 넘치면 굴린다 → **Chip**
+- 항목 2~3개가 한 행을 꽉 채워 나눠 갖는다 → **SegmentedControl**
+- 항목이 늘어날 수 있고, 넘치면 가로 스크롤한다 → **Chip**
 
-**칸 수보다 먼저 볼 것: 무엇을 바꾸나**(2026-10-12 사용자)
-- 같은 자리에서 **다른 화면·모드**로 바꾼다(만들기|자랑, 갤럭시|아이폰) → **SegmentedControl**
-- 같은 종류의 글을 **분류(카테고리)로 걸러** 본다 → 칸이 둘뿐이어도 **Chip**.
-  업데이트 소식의 기능·약관이 그렇다. 둘 다 "소식"이고 갈래만 다르다. 처음에 SegmentedControl로 달았다가 바꿨다
+**항목 수보다 먼저 볼 것: 무엇을 바꾸나**
+- 같은 영역에서 **다른 화면·모드**로 바꾼다(만들기|자랑, 갤럭시|아이폰) → **SegmentedControl**
+- 같은 종류의 글을 **분류(카테고리)로 걸러** 본다 → 항목이 둘뿐이어도 **Chip**(업데이트 소식의 기능·약관)
 
-칸이 넷을 넘으면 글자가 눌린다. 그때는 Chip 줄이나 다른 길을 본다.
+**크기**: 기본은 \`md\`. 작은 제목 바로 옆에 붙는 전환은 \`size="sm"\`을 쓴다.
 
-**크기**: 기본은 \`md\`. 작은 제목 바로 옆에 붙는 전환은 \`size="sm"\`을 쓴다. 판 안쪽 4, 칸 안쪽 위아래 8·좌우 12이고 안 고른 칸 글자도 진하다. 글자는 작아도 탭이 눈에 띄게 했다(2026-10-20). \`sm\` 글자는 \`label-sm\`으로 웹 헤더 메뉴 탭과 같다(2026-10-19, 전에는 \`label-xs\`).
-md를 그 자리에 두면 제목보다 탭이 커 보인다(2026-09-19, 배경화면 메이커의 배경 색상·이미지).
+**너비**: 기본 \`fixed\`는 받은 너비를 항목들이 똑같이 나눠 갖는다(카톡테마 메이커).
+\`width="auto"\`는 항목마다 텍스트 너비만큼만 차지한다(배경화면 메이커).
 
-**너비**: 기본은 \`fixed\`로, 받은 너비를 칸들이 똑같이 나눠 갖는다(카톡테마 메이커).
-\`width="auto"\`는 칸마다 글자만큼만 차지하고 묶음도 그만큼만 선다(배경화면 메이커).
-
-\`items\`는 \`[{ value, label, id? }]\`이고, 고른 값은 쓰는 쪽이 들고 \`value\`·\`onChange\`로 주고받는다.
+\`items\`는 \`[{ value, label, id? }]\`이고, 선택된 값은 사용처가 들고 \`value\`·\`onChange\`로 주고받는다.
+\`label\`은 \`role="tablist"\`의 이름이다. 스크린 리더가 읽으므로 꼭 준다.
         `,
       },
     },
@@ -43,7 +39,7 @@ const Demo = ({ items, label, size, width }) => {
 };
 
 export const Two = {
-  name: '두 칸',
+  name: '항목 2개',
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ maxWidth: 360 }}>
@@ -53,7 +49,7 @@ export const Two = {
 };
 
 export const Three = {
-  name: '세 칸',
+  name: '항목 3개',
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ maxWidth: 360 }}>
@@ -63,7 +59,7 @@ export const Three = {
 };
 
 export const Auto = {
-  name: '글자만큼 (width="auto")',
+  name: '텍스트 너비만큼 (width="auto")',
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ maxWidth: 360, display: 'flex', justifyContent: 'center' }}>

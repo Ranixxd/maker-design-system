@@ -17,8 +17,7 @@
   line-height: normal;
 }
 
-/* 칸. 고른 칸은 primary 테두리 2(2026-10-10 편집 화면 기준, MDS EditFrame "판 위로 떠오르는 띠").
-   테두리를 1에서 2로 바꾸면 안쪽이 밀리므로 1px은 안쪽 그림자로 더한다 */
+/* 선택 상태는 border-width를 바꾸지 않고 inset box-shadow로 1px을 더해 내용이 밀리지 않게 한다 */
 .box {
   box-sizing: border-box;
   display: flex;
@@ -26,7 +25,6 @@
   justify-content: center;
   padding: 3px;
   overflow: hidden;
-  /* 작은 칸이라 흰색 계열 내용도 바탕과 갈리게 진한 선을 쓴다 */
   border: 1px solid var(--color-border-strong);
   background: var(--color-bg-default);
   transition: border-color var(--motion-duration-short) var(--motion-easing-standard);
@@ -38,18 +36,12 @@
   box-shadow: inset 0 0 0 1px var(--color-border-primary);
 }
 
-/* fill: 칸 자체가 색 견본이다. 칸 둘레 선 안에 동그란 견본을 또 두면 상자가 겹쳐 보였다(2026-10-13 사용자).
-   안쪽 여백을 없애고, 고른 칸은 같은 primary 2다 */
 .filled { position: relative; padding: 0; }
 
-/* fill="rainbow": 색 직접 고르기 칸을 무지개로 채운다(2026-10-13 사용자).
-   오른쪽 주황에서 시계 방향으로 노랑, 초록, 하늘, 파랑, 보라, 빨강. 앱 그림(dukku scripts/rainbow-chip.mjs)과 같은 마디다.
-   흐림이 가장자리에서 비지 않게 칸보다 세 배 크게 칠하고 칸 너비의 14%만큼 흐린다.
-   색은 토큰이 아니다. 고를 수 있는 색 전부를 뜻하는 그림이라 특정 역할 색을 쓸 수 없다.
-   무지개는 칸 안 그림이라 안쪽 그림자(고른 칸의 두 번째 1px)를 덮으므로
-   고른 칸은 그 1px을 ::after로 무지개 위에 다시 긋는다 */
-/* 사파리는 흐림(filter)을 건 자식을 따로 그려서, 부모의 overflow:hidden + border-radius 둥근 모서리로 잘리지 않는다.
-   칸이 둥글어도 무지개는 네모로 삐져나왔다(2026-10-13 사용자, 아이폰). clip-path는 따로 그린 자식까지 칸 모양으로 자른다 */
+/* fill="rainbow". 색은 토큰이 아니다. 고를 수 있는 모든 색을 뜻하는 그림이라 역할 색을 쓰지 않는다.
+   blur가 가장자리에서 비지 않게 그라디언트를 타일보다 크게 그린다.
+   그라디언트가 선택 상태의 inset box-shadow를 덮어 ::after로 다시 긋는다 */
+/* Safari는 filter를 건 자식을 별도 레이어로 그려 부모의 overflow:hidden + border-radius로 잘리지 않는다. clip-path로 자른다 */
 .fillRainbow { clip-path: inset(0 round var(--radius-md)); }
 .sm.fillRainbow { clip-path: inset(0 round var(--radius-sm)); }
 .fillRainbow::before {
@@ -71,8 +63,6 @@
 }
 .sm.fillRainbow.on::after { border-radius: calc(var(--radius-sm) - 1px); }
 
-/* fill="transparent": 투명(바탕 없음)을 고르는 칸. 체크무늬로 칠한다(2026-10-13 냉장고 저장 창 바탕).
-   무늬는 EditCanvas transparent(판의 투명 바탕)와 같은 두 색이고, 칸이 작아 한 칸을 10px로 줄인다 */
 .fillClear {
   background: repeating-conic-gradient(var(--color-bg-tertiary) 0% 25%, var(--color-bg-default) 0% 50%) 0 0 / 10px 10px;
 }
@@ -80,9 +70,7 @@
 .label { color: var(--color-text-secondary); white-space: nowrap; }
 .tile[aria-pressed="true"] .label { color: var(--color-text-default); }
 
-/* 사진 칸: 사진이 칸을 꽉 채운다. 여백과 흰 바탕이 사진 둘레에 띠로 남지 않게 여백을 없앤다.
-   둥근 모서리는 칸의 overflow가 자른다. 사진은 칸 안 그림이라 고른 칸의 안쪽 그림자(두 번째 1px)를 덮으므로
-   무지개 칸처럼 ::after로 사진 위에 다시 긋는다 */
+/* cover 이미지가 선택 상태의 inset box-shadow를 덮어 ::after로 다시 긋는다 */
 .box:has(> .cover) { position: relative; padding: 0; }
 .on:has(> .cover)::after {
   content: "";

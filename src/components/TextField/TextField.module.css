@@ -4,7 +4,6 @@
   gap: var(--spacing-2);
 }
 
-/* 필수 표시 점이 글자 가운데 높이에 서게 가로로 세운다 */
 .label {
   display: flex;
   align-items: center;
@@ -12,7 +11,6 @@
   color: var(--color-text-secondary);
 }
 
-/* 필수 표시는 빨간 점이다. "*"는 글자라 이름표 글자와 섞여 읽혔다(2026-09-17 사용자, 카톡테마 메이커 운영과 같은 모양) */
 .req {
   display: inline-block;
   flex: 0 0 auto;
@@ -26,7 +24,6 @@
   height: 48px;
   padding: 0 var(--spacing-4);
   border: 1px solid var(--color-border-strong);
-  /* 옆에 서는 단추(Button md, 같은 48px)와 같은 모서리다(2026-10-22) */
   border-radius: var(--radius-lg);
   background: var(--color-bg-default);
   color: var(--color-text-default);
@@ -34,14 +31,11 @@
   outline: none;
   transition: border-color var(--motion-duration-short-3) var(--motion-easing-standard);
 }
-/* 커서가 있는 칸은 포커스 테두리(border-focus). 회색(border-strong)은 입력 중인 칸이 덜 드러났고(2026-09-17 사용자),
-   accent는 이 자리에 과한 강조였다(2026-10-01 사용자) */
 .input:focus { border-color: var(--color-border-focus); }
 .input::placeholder { color: var(--color-text-tertiary); }
 .input:disabled { opacity: 0.5; cursor: not-allowed; }
 
-/* 칸 안 단추(action). 칸 오른쪽 끝에서 8 안쪽, 세로 가운데에 32 원으로 선다. 칸의 주된 동작(넣기·보내기)이라 primary다.
-   글자가 단추 밑으로 들어가지 않게 칸 오른쪽 여백을 단추 자리만큼 늘린다 */
+/* 입력 텍스트가 action 버튼 아래로 들어가지 않게 오른쪽 padding을 버튼 너비만큼 늘린다 */
 .inputWrap { position: relative; display: flex; flex-direction: column; }
 .withAction { padding-right: calc(var(--spacing-2) + 32px + var(--spacing-2)); }
 .action {
@@ -64,15 +58,12 @@
 }
 .action:active { opacity: .7; }
 
-/* 잘못 입력(필수칸이 비었을 때 등). 포커스해도 빨간 테두리를 둔다 — 고칠 때까지 어디가 문제인지 보여야 한다 */
 .input[data-invalid],
 .input[data-invalid]:focus {
   border-color: var(--color-border-critical);
   background: var(--color-bg-critical-subtle);
 }
 
-/* 여러 줄 칸(multiline). 한 줄 칸과 테두리·초점 색을 같이 쓰고 높이만 늘어난다.
-   줄 수는 rows가 정하고, 사람이 잡아 늘릴 수 있게 세로만 연다 */
 .area {
   height: auto;
   min-height: 120px;
@@ -81,19 +72,14 @@
   resize: vertical;
 }
 
-/* 한 단계 진한 secondary다(2026-09-23 사용자). tertiary(gray-300)는 흰 바탕에서
-   너무 흐려 읽히지 않았다 */
 .hint {
   color: var(--color-text-secondary);
 }
 
-/* 에러 문구. hint와 같은 글자·자리이고 색만 critical이다 */
 .error {
   color: var(--color-text-critical);
 }
 
-/* 규칙이 여럿이면 목록으로 적는다. 점이 있어야 줄줄이 이어진 문장이 아니라
-   따로 읽을 항목으로 보인다 */
 .hint ul {
   margin: 0;
   padding-inline-start: var(--spacing-4);

@@ -19,32 +19,20 @@
   --color-white-alpha-08:   rgba(255, 255, 255, 0.08);
   --color-white-alpha-04:   rgba(255, 255, 255, 0.04);
 
-  /* ── Primitive: Gray scale ──
-     2026-09-10에 값을 다듬었다. 파랑과 달리 **통째로 갈지 않았다.**
-     앞의 것도 이미 완전 중성(R=G=B)이라 색감 차이가 없었고, 다른 것은
-     단계가 놓인 자리뿐이었다. 번호를 밀면 테두리와 글자가 한 칸씩 옅어져서
-     값만 당겼다 — 제일 많이 움직인 것이 9다.
-
-     받은 스케일에 ~#999 자리가 없다(#757575 다음이 바로 #b3b3b3).
-     400은 그래서 그대로 두었다. 테두리 강조가 걸려 있는 자리다. */
+  /* ── Primitive: Gray scale ── */
   --color-gray-900: #111111;
   --color-gray-800: #1e1e1e;
   --color-gray-700: #383838;
   --color-gray-600: #444444;
   --color-gray-500: #757575;
-  --color-gray-400: #999999;   /* 받은 스케일에 없는 자리 — 그대로 둔다 */
+  --color-gray-400: #999999;
   --color-gray-300: #b3b3b3;
   --color-gray-200: #d9d9d9;
   --color-gray-150: #e6e6e6;
   --color-gray-100: #f5f5f5;
-  --color-gray-50:  #fafafa;   /* 100보다 반 단계 밝게 이었다 */
+  --color-gray-50:  #fafafa;
 
-  /* ── Primitive: Sky ──
-     2026-09-10에 통째로 갈았다. 앞의 것은 빌려온 스케일이었고, 이것이 우리 파랑이다.
-
-     50과 150은 원본 스케일에 없어서 이었다. 원본의 가장 어두운 한 단계(#0d193f)는
-     받을 자리가 없어 버렸다 — 900까지만 쓰기 때문이다.
-     쓰이는 단계는 100·500·600·700 넷이고, 그 넷은 원본 값 그대로다. */
+  /* ── Primitive: Sky ── */
   --color-sky-900: #093077;
   --color-sky-800: #034ac1;
   --color-sky-700: #0768cf;
@@ -53,16 +41,11 @@
   --color-sky-400: #80caff;
   --color-sky-300: #bde3ff;
   --color-sky-200: #e5f4ff;
-  --color-sky-150: #ecf7ff;   /* 100과 200 사이를 이었다 */
+  --color-sky-150: #ecf7ff;
   --color-sky-100: #f2f9ff;
-  --color-sky-50:  #f8fcff;   /* 100보다 반 단계 밝게 이었다 */
+  --color-sky-50:  #f8fcff;
 
-  /* ── Primitive: Red ──
-     2026-09-10에 통째로 갈았다. 파랑과 같은 방식으로 번호를 1:1로 맞췄다.
-     앞의 것보다 주황 쪽으로 기울어 있다 — 600이 #dc2626에서 #dc3412로 간다.
-
-     50과 150은 원본 스케일에 없어서 이었다. 가장 어두운 한 단계(#660e0b)는
-     받을 자리가 없어 버렸다 — 900까지만 쓰기 때문이다. */
+  /* ── Primitive: Red ── */
   --color-red-900: #771208;
   --color-red-800: #9f1f18;
   --color-red-700: #bd2915;
@@ -71,14 +54,11 @@
   --color-red-400: #ffafa3;
   --color-red-300: #ffc7c2;
   --color-red-200: #ffe2e0;
-  --color-red-150: #ffeceb;   /* 100과 200 사이를 이었다 */
+  --color-red-150: #ffeceb;
   --color-red-100: #fff5f5;
-  --color-red-50:  #fffafa;   /* 100보다 반 단계 밝게 이었다 */
+  --color-red-50:  #fffafa;
 
-  /* ── Primitive: Violet ──
-     덕꾸 브랜드 색으로 두 단계를 먼저 받았고(2026-09-28), accent를 보라로 옮기며 스케일을 다 채웠다(2026-09-29 사용자).
-     받은 두 값을 그대로 두고 같은 색상각에서 밝기만 sky 스케일 간격을 따라 이었다.
-     #f0e2ff는 처음 100에 두었는데 밝기가 sky 200~300 사이라 200으로 옮겼다. 100에 두면 150·200이 100보다 밝아진다 */
+  /* ── Primitive: Violet ── */
   --color-violet-900: #4f1d7b;
   --color-violet-800: #6c20a9;
   --color-violet-700: #852bcd;
@@ -97,31 +77,17 @@
   --color-bg-tertiary:  var(--color-gray-100);
   --color-bg-hover:     var(--color-black-alpha-04);
   --color-bg-pressed:   var(--color-black-alpha-08);
-  /* accent는 2026-09-29에 하늘색에서 보라로 옮겼다(사용자). 단계 번호는 하늘색 때와 같다.
-     흰 글자를 얹는 500의 대비가 2.99에서 3.61로 오른다 */
   --color-bg-accent:        var(--color-violet-500);
-  /* 100은 거의 흰색이라 고른 것·활성인 것을 알리지 못한다. 그래서 200이다 (2026-09-10, 보라로 옮기며 그대로 둠) */
   --color-bg-accent-subtle: var(--color-violet-200);
   --color-bg-overlay:   var(--color-black-alpha-60);
   --color-bg-overlay-blur: rgba(255, 255, 255, 0.88);
-  /* primary와 inverse는 지금 같은 값이지만 역할이 다르다(2026-09-20 사용자).
-     primary는 "이 화면에서 가장 강한 동작"이고(확인 단추, 고른 칩, 체크된 라디오),
-     inverse는 "바탕을 뒤집은 면"이다(토스트, 사진 위에 얹는 배지).
-     다크모드를 넣을 때 inverse는 밝은 면으로 뒤집히고 primary는 그대로 강조로 남는다.
-     같은 토큰으로 두면 그때 한쪽을 고치는 순간 다른 쪽이 함께 망가진다 */
   --color-bg-primary:   var(--color-gray-900);
   --color-bg-inverse:   var(--color-gray-900);
   --color-bg-critical:          var(--color-red-600);
-  /* 파랑에서 accent-subtle을 100→200으로 옮긴 것과 같은 이유다. 빨강도 밝은 쪽이
-     한 칸씩 더 밝아져 150이 거의 흰색(#ffeceb)이 됐다. 새 200(#ffe2e0)이 옛
-     150(#fee2e2)과 사실상 같아서, 오류 안내 상자는 지금 보이는 그대로다 (2026-09-10) */
   --color-bg-critical-subtle:   var(--color-red-200);
-  /* 브랜드 배경. 스플래시·로그인에서 흰색에서 이 색으로 내려가는 그라데이션의 끝이다 (2026-09-28) */
   --color-bg-brand-subtle:      var(--color-violet-200);
 
   /* ── Semantic: Text ── */
-  /* gray-900(#111)은 순검정에 가까워 긴 글에서 눈이 빨리 지친다.
-     한 단계 눅인 gray-800을 기본 글자색으로 둔다 (2026-09-06) */
   --color-text-default:   var(--color-gray-800);
   --color-text-secondary: var(--color-gray-500);
   --color-text-tertiary:  var(--color-gray-300);
@@ -129,75 +95,39 @@
   --color-text-onaccent:  var(--color-white);
   --color-text-onprimary: var(--color-white);
   --color-text-oninverse: var(--color-white);
-  /* 링크는 accent를 보라로 옮길 때 파랑으로 남겼다. 링크는 파랑이 관례다 (2026-09-29 사용자) */
   --color-text-link:      var(--color-sky-700);
   --color-text-critical:     var(--color-red-600);
   --color-text-oncritical:   var(--color-white);
-  /* 맞았다·잘됐다를 알리는 글자. 자주 묻는 질문의 [올바른 예시] 제목처럼 text-critical과 짝으로 쓴다 (2026-10-12 사용자) */
   --color-text-success:      var(--color-sky-500);
-  /* 브랜드 글자. 로고 글자처럼 브랜드를 드러내는 큰 글자에만 쓴다. 흰 바탕 대비가 2.5라 본문에 쓰지 않는다 (2026-09-28) */
   --color-text-brand:        var(--color-violet-400);
-  /* 배경·테두리 없는 단추(Button neutral)가 올리고·누를 때 쓰는 글자색. 면이 없어 bg-hover를 얹으면
-     없던 상자가 생겨 보인다. 그래서 글자가 한 단씩 옅어지는 것으로 반응한다(2026-10-26 사용자).
-     진해지는 쪽은 gray-900 한 칸뿐이라 기본(800)과 거의 안 갈린다 */
   --color-text-hover:        var(--color-gray-600);
   --color-text-pressed:      var(--color-gray-500);
-  /* 같은 까닭으로 배경·테두리 없는 Button accent가 쓴다. 보라도 한 단씩 옅어진다(2026-10-26 사용자) */
   --color-text-accent-hover:   var(--color-violet-500);
   --color-text-accent-pressed: var(--color-violet-400);
 
   /* ── Semantic: Border ── */
-  /* 구분선은 세 단계이고, 셋 다 검정에 불투명도를 준 값이다(2026-10-14 사용자).
-     회색 실선은 흰색이 아닌 면(연한 색 바탕, 사진) 위에서 제 색을 주장해 붕 떠 보였다.
-     불투명도는 밑에 깔린 색을 남기면서 경계만 잡는다. 흰 바탕에서 strong은 예전(gray-400)과 같고,
-     subtle은 예전(gray-100)보다 한 단 진하고, default는 예전(gray-200)보다 조금 옅다.
-     - default: 기본 구분. 가장 많이 쓴다. 요소 테두리, 섹션끼리의 구분
-     - subtle: 같은 컨테이너 안의 미세한 구분(상자 안 콘텐츠끼리).
-       아바타·썸네일처럼 그림이 들어가는 곳의 가장자리. 그림과 어우러지면서 바탕과는 갈린다
-       (예전 border-overlay 자리. 그 토큰은 이때 걷었다)
-     - strong: 기본 구분선 사이에서도 강한 구분이 필요할 때, 가이드의 그림 테두리처럼 선이 디자인으로 보일 때
-     어두운 면 위에서는 셋 다 거의 안 보인다. 그곳은 border-oninverse를 쓴다
-     2026-10-27 사용자: 셋 다 한 단씩 연하게 했다(subtle 8→4%, default 12→8%, strong 40→20%). 선이 앞에 나서 보였다 */
   --color-border-subtle:  var(--color-black-alpha-04);
   --color-border-default: var(--color-black-alpha-12);
   --color-border-strong:  var(--color-black-alpha-20);
-  /* 고른 항목의 테두리(미리보기 칸, 견본, 칩). bg-primary와 같은 단계다. accent는 뉴트럴과 구분되는
-     강조가 필요할 때 쓰는 색이라, 고른 표시에는 과하다 (2026-10-01 사용자) */
   --color-border-primary: var(--color-gray-900);
-  /* 지금 입력·조작 중인 곳. 커서가 있는 입력칸 테두리와 키보드 포커스 링(src/focus.css)이 쓴다.
-     지금은 border-primary와 같은 값이지만 역할이 다르다(2026-10-01 사용자). 링만 더 드러나게 하거나
-     다크모드를 넣을 때 고른 표시가 함께 끌려가지 않게 갈라 둔다(bg-primary와 bg-inverse를 가른 것과 같다) */
   --color-border-focus:   var(--color-gray-900);
-  /* 선은 글자보다 대비 기준이 낮다(3:1). 하늘색 때는 500이 그마저 못 넘어 600을 참조했다 (2026-09-10).
-     보라 500은 3.61로 넘지만 text-accent와 같은 단계로 두려고 600(5.03)을 그대로 쓴다 (2026-09-29) */
   --color-border-accent:  var(--color-violet-600);
-  /* bg·text·icon에는 critical이 있는데 border만 비어 있었다.
-     어느 칸이 문제인지 테두리로 말해야 하는 자리가 있다 (2026-09-10) */
   --color-border-critical: var(--color-red-600);
 
-  /* 어두운 면(bg-inverse, 사진 위 진한 그늘) 위의 선. text-oninverse와 짝이다.
-     덕꾸 앱 배경 자랑 상세의 최애 뱃지가 그늘 위 흰 글자와 같은 흰 테두리로 선다(2026-10-14 사용자) */
   --color-border-oninverse: var(--color-white);
 
   /* ── Semantic: Icon ── */
-  /* 기본 아이콘은 글자 기본색(gray-800)보다 한 톤 옅다(2026-09-19, gray-900에서 내렸다).
-     글자보다 진하면 아이콘이 내용보다 먼저 눈에 들어와 자아가 강해 보였다 */
   --color-icon-default:   var(--color-gray-700);
   --color-icon-secondary: var(--color-gray-500);
-  /* 한 단 더 물러나는 아이콘. 배경 없는 아이콘 단추(neutral-weak)가 쓴다. 글자 tertiary와 같은 칸이다(2026-09-25 사용자) */
   --color-icon-tertiary:  var(--color-gray-300);
   --color-icon-accent:    var(--color-violet-500);
   --color-icon-onaccent:  var(--color-white);
   --color-icon-onprimary: var(--color-white);
   --color-icon-oninverse: var(--color-white);
   --color-icon-critical:  var(--color-red-600);
-  /* text-hover·text-pressed와 같은 까닭. 배경 없는 아이콘 단추(IconButton neutral)가 쓴다(2026-10-26 사용자).
-     neutral-weak(icon-tertiary)는 더 옅어질 자리가 없어 거꾸로 icon-secondary→icon-default로 진해진다 */
   --color-icon-hover:     var(--color-gray-500);
   --color-icon-pressed:   var(--color-gray-400);
 
-  /* ── Blur ──
-     --color-bg-overlay-blur와 짝이다. 색이 아니라 backdrop-filter 값이지만,
-     늘 그 토큰과 함께 쓰여서 따로 파일을 만들지 않고 여기 둔다. */
+  /* ── Blur ── bg-overlay-blur와 함께 쓰는 backdrop-filter 값 */
   --blur-overlay: 24px;
 }

@@ -11,16 +11,17 @@ export default {
     docs: {
       description: {
         component: `
-\`ColorPicker\`를 띄우는 창. 여는 요소(\`trigger\`)를 넘기면 데스크톱은 그 옆 \`Popover\`, 폰(767px 이하)은 아래 \`LayerPopup\` 시트로 띄운다.
+\`ColorPicker\`를 띄우는 팝업. \`trigger\`를 넘기면 데스크톱은 트리거 옆 \`Popover\`, 모바일(767px 이하)은 하단 \`LayerPopup\` 시트로 띄운다.
 
 **규칙**
-- **색 선택기를 띄우는 곳은 모두 이것을 쓴다**(2026-10-21 사용자). 곳마다 팝오버·시트를 따로 짜면 덮개·닫기 같은 규칙을 바꿀 때 한 곳씩 빠진다. \`ColorPalette\`의 직접 고르기도 이것이다
-- 둘 다 body로 나가 편집 화면 같은 창 위에 뜬다. 팝오버 폭은 296px
-- 시트는 다른 시트처럼 뒤를 어둡게 덮는다
-- **[적용]하면 닫힌다.** \`ColorPicker\`가 감싼 창을 닫는다. 쓰는 쪽은 닫는 줄을 달지 않는다
-- \`onOpen\`: 열릴 때 한 번(그 칸을 고른 칸으로 삼기 등)
-- \`empty\`: 고른 색이 아직 없는 자리(사진이 든 칸). \`value\`는 처음 보여 줄 색이고, 그대로 [적용]해도 onChange가 온다. 규칙은 \`ColorPicker\`
+- ColorPicker를 띄우는 곳은 모두 이것을 쓴다. 곳마다 Popover·시트를 따로 구현하지 않는다. \`ColorPalette\`의 직접 고르기도 이것이다
+- 둘 다 body로 portal되어 편집 화면 같은 모달 위에 표시된다
+- [적용]하면 닫힌다. 사용처는 닫는 코드를 달지 않는다
+- \`onOpen\`: 열릴 때 한 번 불린다(그 타일을 선택된 항목으로 지정하기 등)
+- \`empty\`: 선택된 색이 아직 없는 상태(사진이 든 타일). \`value\`는 처음 표시할 색이고, 그대로 [적용]해도 \`onChange\`가 온다. 규칙은 \`ColorPicker\`
 - \`trigger\` 없이 \`open\`·\`onOpenChange\`로만 열 수도 있다(메뉴 항목에서 여는 곳). 그때는 화면 크기와 상관없이 \`LayerPopup\`이다
+- \`trigger\`는 ref를 받을 수 있어야 한다. \`open\`을 주지 않으면 내부 상태로 열고 닫는다
+- \`onCopy\`: hex 필드의 [복사] 뒤 한 번 불린다. \`ColorPicker\`에 그대로 넘긴다
         `,
       },
     },
@@ -28,7 +29,7 @@ export default {
 };
 
 export const Default = {
-  name: '단추로 열기',
+  name: '버튼으로 열기',
   render: () => {
     const [c, setC] = useState('#3a6fe0');
     return (

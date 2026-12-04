@@ -10,25 +10,26 @@ export default {
     docs: {
       description: {
         component: `
-판 위 자르기 상자. 판에 올린 그림에서 쓸 영역만 남길 때 쓴다(2026-11-19 사용자). 정해진 판 크기에 맞춰 넣는 판(ObjectBox)과 달리, 안 쓰는 영역을 걷어 내는 판이 쓴다.
-EditFrame 안 EditCanvas 위에 얹는다. 아래 예시는 변을 끌어 볼 수 있다.
+캔버스 위 자르기 상자. 캔버스에 올린 이미지에서 쓸 영역만 남길 때 쓴다. 정해진 캔버스 크기에 맞춰 넣는 사용처(ObjectBox)와 달리, 안 쓰는 영역을 걷어 내는 사용처가 쓴다.
+EditFrame 안 EditCanvas 위에 겹쳐 표시한다. 아래 예시는 변을 드래그해 볼 수 있다.
 
-**보이는 것**
-- **상자 밖은 덮개로 어둡게 한다**(\`bg-overlay\`). 판 안만 덮는다. 밝게 보이는 것은 상자 안뿐이다. 덮지 않으면 자르기로 읽히지 않는다
-- 상자 밖에 판이 함께 그리는 것(미리보기용 짝 그림 등)도 덮개 아래다
-- 상자는 각진 네모, 선은 \`border-accent\` 1.5(ObjectBox 상자 선과 같다). 선은 상자 안쪽에 그려 바깥 끝이 덮개 구멍과 맞고, 판 끝에 붙어도 잘리지 않는다
-- **네 변 가운데에 손잡이**: 변을 따라 긴 막대 28 × 6, \`border-accent\`, 외곽선·둥근 모서리 없음. **변 바깥에 붙는다.** 안쪽에 두면 그림 끝을 가려 미세 조정이 안 된다. 판 끝에 붙은 변의 손잡이는 판 밖으로 나온다
-- 손잡이는 그림일 뿐이다. 잡는 자리는 쓰는 판이 정한다(변 전체 근처를 잡게 한다. 폰에서 6px 막대를 겨누지 않게)
+**동작**
+- 상자 밖(캔버스 안)은 스크림으로 어둡게 한다. 상자 밖에 캔버스가 함께 그리는 것(미리보기용 짝 이미지 등)도 스크림 아래다
+- 네 변 가운데 핸들은 변 바깥에 붙어 이미지 끝을 가리지 않는다. 캔버스 끝에 붙은 변의 핸들은 캔버스 밖으로 나온다
+- 핸들은 표시일 뿐이다. 히트 영역은 사용처가 정한다(작은 바를 겨누지 않게 변 전체 근처를 잡게 한다)
 
-**도구 줄**
-- ObjectBox 도구 줄과 같은 단추·모양이다(\`actions\`, \`onAction\`, \`barSide\`). 판마다 넣을 것만 넣고, 넣을 것이 없으면 띄우지 않는다
-- 자리: 손잡이까지 감싼 네모 **아래** 12. 바탕 아래 끝에 안 들어가면 위, 위에도 안 들어가면 바탕 맨 위. 끄는 동안(\`dragging\`) 숨는다
+**툴바**
+- ObjectBox 툴바와 같다(\`actions\`, \`onAction\`, \`barSide\`). 사용처마다 넣을 것만 넣고, 넣을 것이 없으면 표시하지 않는다
+- 상자 아래에 뜨고, \`stage\` 아래 끝에 안 들어가면 위, 위에도 안 들어가면 \`stage\` 맨 위에 뜬다. 드래그하는 동안(\`dragging\`) 숨는다
 
 **쓰는 법**
-- \`<CropBox canvas={canvas} stage={stage} frame={판 너비 단위} box={{ x, y, w, h }} dragging={끄는 중} />\`. \`box\`는 판 단위, x·y가 왼쪽 위다. \`box\`가 없으면 아무것도 안 그린다
-- \`CropBox\`는 EditCanvas의 **형제**로 둔다(판 안에 두면 판이 잘라 판 밖 손잡이·도구 줄이 안 보인다)
-- 상자 밖 그림을 숨기는 것(실제로 잘려 나갈 곳을 안 보이게)은 판이 그릴 때 한다. 덮개는 어둡게만 한다
-- 변 끄는 셈은 판이 한다. 손가락은 상자에 닿지 않고 아래 판이 받는다(\`pointer-events: none\`, 도구 줄만 받는다)
+- \`<CropBox canvas={canvas} stage={stage} frame={캔버스 너비 단위} box={{ x, y, w, h }} dragging={드래그 중} />\`. \`box\`는 캔버스 단위, x·y가 왼쪽 위다. \`box\`가 없으면 아무것도 안 그린다
+- \`frame\`이 없으면 \`box\`를 화면 px로 본다. \`stage\`(EditFrame \`stageRef\`)가 없으면 툴바 위치의 기준은 부모 컨테이너다
+- \`handles={false}\`면 핸들을 그리지 않는다
+- 스크림은 \`canvas\` 요소의 border-radius를 따른다. \`canvas\`로 캔버스 안 요소를 넘기면 \`radius\`(CSS 값)를 준다
+- \`CropBox\`는 EditCanvas의 **형제**로 둔다(캔버스 안에 두면 캔버스가 잘라 캔버스 밖 핸들·툴바가 안 보인다)
+- 상자 밖 이미지를 숨기는 것(실제로 잘려 나갈 곳을 안 보이게)은 사용처가 캔버스를 그릴 때 한다. 스크림은 어둡게만 한다
+- 변 드래그 계산은 사용처가 한다. 포인터 이벤트는 상자에 닿지 않고 아래 캔버스가 받는다(\`pointer-events: none\`, 툴바만 받는다)
         `,
       },
     },
@@ -37,7 +38,7 @@ EditFrame 안 EditCanvas 위에 얹는다. 아래 예시는 변을 끌어 볼 �
 
 const FRAME = 340;
 const MIN = 40;
-const HIT = 24; /* 변을 잡는 자리(판 단위) */
+const HIT = 24; /* 변 히트 영역(캔버스 단위) */
 
 function Stage({ setStage, children }) {
   return (
@@ -91,25 +92,22 @@ function Demo({ initial, actions = [] }) {
             style={{ position: 'absolute', inset: 0 }}>
             <div style={{
               position: 'absolute', left: '20%', top: '25%', width: '60%', height: '50%',
-              background: '#f6c344', borderRadius: 'var(--radius-lg)', /* @token-ok 예시 그림 색(콘텐츠) */
+              background: '#f6c344', borderRadius: 'var(--radius-lg)', /* @token-ok 예시 이미지 색(콘텐츠) */
             }} />
           </div>
         </EditCanvas>
         <CropBox canvas={canvas} stage={stage} frame={FRAME} box={box} dragging={dragging}
           actions={actions} onAction={(id) => setSaid(id)} />
       </Stage>
-      {actions.length > 0 && <p className="text-body-sm">누른 단추: {said || '없음'}</p>}
+      {actions.length > 0 && <p className="text-body-sm">누른 버튼: {said || '없음'}</p>}
     </div>
   );
 }
 
-/* 이미지 만들기 자르기 단계처럼 도구 줄 없이 */
 export const Basic = { render: () => <Demo initial={{ x: 60, y: 80, w: 220, h: 180 }} /> };
 
-/* 변이 판 끝에 붙으면 손잡이가 판 밖으로 나온다 */
 export const EdgeOfBoard = { render: () => <Demo initial={{ x: 0, y: 0, w: 340, h: 340 }} /> };
 
-/* 도구 줄을 붙인 판. 단추는 ObjectBox와 같다 */
 export const WithToolbar = {
   render: () => <Demo initial={{ x: 60, y: 60, w: 220, h: 160 }}
     actions={[{ id: 'erase', icon: 'eraser', label: '배경 지우기' }, { id: 'flip', icon: 'flip', label: '좌우 반전' }]} />,

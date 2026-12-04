@@ -8,13 +8,13 @@ export default {
     docs: {
       description: {
         component: `
-알약 안의 작은 글(\`text-label-xs\`). 누르지 않는다. 덕꾸 앱 Badge와 같은 이름·모양이다.
+pill 모양 안의 작은 텍스트. 누르지 않는다.
 
-- \`primary\`: 회색 면(\`bg-tertiary\`)에 \`text-secondary\`. 기본
-- \`accent\`: 옅은 강조 면(\`bg-accent-subtle\`)에 \`text-accent\`
-- \`overlay\`: **그림 위에 얹는 배지.** 덮개 면(\`bg-overlay\`)에 흰 글(\`text-oninverse\`). 어떤 그림 위에서도 읽힌다(그림 뷰어의 지표 등)
+- \`primary\`: 기본
+- \`accent\`: 강조
+- \`overlay\`: 이미지 위에 겹쳐 표시하는 배지. 어떤 이미지 위에서도 읽힌다(ImageViewer의 지표 등)
 
-크기는 셋이 같다. 위아래 2·좌우 8, 반경 \`radius-full\`, 한 줄.
+세 variant의 크기가 같고, 텍스트는 한 줄이다.
         `,
       },
     },
@@ -25,7 +25,7 @@ export default {
 export const Default = { name: '기본', args: { children: '추천', variant: 'primary' } };
 
 export const Variants = {
-  name: '모양 셋',
+  name: 'variant 셋',
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--spacing-2)', alignItems: 'center' }}>
@@ -36,13 +36,13 @@ export const Variants = {
   ),
 };
 
-/* 견본 그림. 밝은 그림·어두운 그림 위에서 다 읽히는지 본다 */
+/* 밝은·어두운 이미지 견본 위에서 읽히는지 본다 */
 const 그림 = (fill) => ({
   position: 'relative', width: 200, height: 200, background: fill, /* @token-ok 견본 그림 색 */
 });
 
 export const OnImage = {
-  name: '그림 위(overlay)',
+  name: '이미지 위(overlay)',
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--spacing-4)' }}>

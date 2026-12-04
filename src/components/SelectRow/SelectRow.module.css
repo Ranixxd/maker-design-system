@@ -5,7 +5,6 @@
   padding-left: var(--spacing-4);
 }
 
-/* 넘기는 칸. 다 넘겼을 때도 마지막 칸 뒤에 16이 남는다 */
 .scroll {
   flex: 1;
   min-width: 0;
@@ -17,21 +16,19 @@
   scrollbar-width: none;
 }
 .scroll::-webkit-scrollbar { display: none; }
-/* 끝 여백 16은 padding이 아니라 빈 칸으로 둔다(칸 사이 8 + 빈 칸 8). 아이폰(WebKit)은 넘기는 칸의 padding-right를
-   스크롤 거리에 넣지 않아, 넘치는 양이 16보다 작으면 마지막 칸이 살짝 잘린 채 밀리지 않았다(2026-10-12 말풍선 색 띠).
-   빈 칸은 내용이라 어느 엔진이든 넘길 거리에 든다 */
+/* 끝 여백을 padding-right로 두면 iOS WebKit이 스크롤 거리에 넣지 않아 마지막 타일이 잘린다.
+   ::after 스페이서(gap + 스페이서 = spacing-4)로 둔다 */
 .scroll::after {
   content: "";
   flex: 0 0 calc(var(--spacing-4) - var(--spacing-2));
   align-self: stretch;
 }
 
-/* align="center": 남을 때만 가운데로 모은다. justify-content:center는 넘칠 때 앞쪽 칸이 잘려 스크롤로도 안 닿는다.
-   첫 칸과 끝 칸의 auto 여백은 남는 자리를 나눠 갖다가 넘치면 0이 된다 */
+/* justify-content:center는 넘칠 때 앞쪽 타일이 잘려 스크롤로 닿지 않는다.
+   첫·끝 타일의 auto margin은 남는 공간을 나누다가 넘치면 0이 된다 */
 .center .scroll > :first-child { margin-left: auto; }
 .center .scroll > :last-child { margin-right: auto; }
 
-/* columns: 한 줄 칸 수가 정해진 격자. 칸(SelectTile)이 줄 너비를 꽉 채우게 늘어난 정사각이다. 양 끝 여백 16, 칸·줄 사이 8 */
 .grid { padding-right: var(--spacing-4); }
 .grid .scroll {
   display: grid;

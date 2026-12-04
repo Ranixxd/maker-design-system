@@ -25,27 +25,30 @@ export default {
   title: 'Components/ChipGroup',
   component: ChipGroup,
   tags: ['autodocs'],
+  argTypes: {
+    items: { description: '`[{ value, label }]` 배열.' },
+    value: { description: '선택된 값. `allowEmpty`면 선택 해제 상태로 `null`일 수 있다.' },
+  },
   parameters: {
     docs: {
       description: {
         component: `
-칩 묶음(2026-10-14). \`Chip\` 여럿을 한 줄로 담고 **그중 하나를 고르는** 그릇이다. 칩 하나의 모양은 Chip 문서에 있다.
+칩 그룹. \`Chip\` 여럿을 한 행으로 담고 그중 하나를 선택하는 컨테이너다. 칩 하나는 Chip 문서에 있다.
 
 **언제 쓰나**
-- 칸 수가 **늘어날 수 있는** 고르기. 두세 칸으로 고정된 전환은 \`SegmentedControl\`이다
-- 그림·색 타일을 고르는 줄은 \`SelectRow\`(\`ColorPalette\`)다. 글자로 고르면 이것이다
-- 여러 개를 함께 고르는 자리는 아직 없다. 생기면 그때 정한다(이 부품은 늘 하나 이하다)
+- 항목 수가 늘어날 수 있는 선택. 2~3개로 고정된 전환은 \`SegmentedControl\`이다
+- 이미지·색 타일을 선택하는 행은 \`SelectRow\`(\`ColorPalette\`)다. 텍스트 레이블로 선택하면 이것이다
+- 다중 선택을 쓰는 곳은 아직 없다. 이 부품은 선택이 늘 하나 이하다
 
 **규칙**
-- 칩 사이 4(\`spacing-1\`). 넘치면 **가로로 넘긴다.** 줄을 바꾸지 않는다
-- 줄 양 끝 여백은 \`inset\`, 기본 16. 감싸는 쪽이 좌우 여백을 또 주지 않는다. 카드처럼 이미 여백이 있는 안쪽이면 \`inset={0}\`
-- 끝 여백은 빈 칸으로 둔다. 아이폰은 넘기는 칸의 오른쪽 padding을 스크롤 거리에 넣지 않아 마지막 칸이 잘린다(SelectRow와 같다)
+- 넘치면 가로 스크롤한다. 줄바꿈하지 않는다
+- 행 양 끝 여백은 \`inset\`(기본 16)이다. 부모 컨테이너가 좌우 여백을 또 주지 않는다. 카드처럼 이미 여백이 있는 안쪽이면 \`inset={0}\`
+- 끝 여백은 padding이 아니라 빈 스페이서 요소로 둔다. 아이폰에서 마지막 칩이 잘린다(SelectRow와 같다)
 
-**\`allowEmpty\`: 고르지 않는 것도 답일 때**
-- 켜면 고른 칩을 다시 누를 때 풀린다(\`onChange(null)\`). 끄면 늘 하나가 골라진 전환이다
-- 프로필 SNS 종류가 처음이다(2026-10-14 사용자). 안 고르면 SNS가 없고, 그 아래 계정명·주소 칸도 숨는다.
-  호기심에 한 번 눌러 본 사람이 되돌릴 길이 없었다
-- 풀린 상태에 딸린 칸이 있으면 쓰는 쪽이 숨긴다. 이름 없이 "아무것도 안 눌림"으로만 보이니 무엇이 꺼졌는지가 화면에서 읽혀야 한다
+**\`allowEmpty\`: 선택하지 않는 것도 유효한 값일 때**
+- 켜면 선택된 칩을 다시 누를 때 선택 해제된다(\`onChange(null)\`). 끄면 늘 하나가 선택된 전환이다
+- 예: 프로필 SNS 종류. 선택하지 않으면 SNS가 없고, 그 아래 계정명·주소 입력 필드도 숨는다
+- 선택 해제 상태에 딸린 필드가 있으면 사용처가 숨긴다. 무엇이 해제됐는지가 화면에서 드러나야 한다
         `,
       },
     },
@@ -53,7 +56,7 @@ export default {
 };
 
 export const Default = {
-  name: '기본(늘 하나)',
+  name: '기본(늘 하나 선택)',
   parameters: { controls: { disable: true } },
   render: () => {
     const [v, setV] = useState('all');
@@ -62,7 +65,7 @@ export const Default = {
 };
 
 export const AllowEmpty = {
-  name: '풀 수 있음(allowEmpty)',
+  name: '선택 해제 가능(allowEmpty)',
   parameters: { controls: { disable: true } },
   render: () => {
     const [v, setV] = useState(null);

@@ -12,41 +12,36 @@ export default {
 아이콘만 있는 정사각형 버튼. 텍스트 없이 아이콘 하나로 액션을 나타낼 때 사용한다.
 
 **사용 규칙**
-- 반드시 \`aria-label\`을 지정한다 (스크린리더가 동작을 읽을 수 있도록).
-- Button과 나란히 배치될 수 있어 높이를 동일하게 맞춘다 (sm=36px, md=48px).
-- **나란히(또는 한 묶음으로 쌓여) 놓인 버튼은 따로 정한 것이 없으면 늘 같은 크기다** (2026-09-25). 자세한 규칙은 Button 문서 "나란히 놓인 버튼".
-- 항상 정사각형(aspect-ratio:1)을 유지한다.
-- **그림자를 넣지 않는다** (2026-09-25). 떠 있는 단추여도 쓰는 쪽이 \`box-shadow\`를 얹지 않는다. 배경에 묻히면 \`outline\`을 쓴다(면이 채워져 있다).
+- 반드시 \`aria-label\`을 지정한다.
+- Button과 나란히 놓을 때는 같은 size를 쓴다. 같은 size면 높이가 같다.
+- 나란히(또는 한 묶음으로 쌓여) 놓인 버튼은 별도 언급이 없는 이상 동일한 크기를 적용한다. 자세한 규칙은 Button 문서 "나란히 놓인 버튼".
+- 그림자를 적용하지 않는다. 떠 있는 버튼이어도 사용처가 \`box-shadow\`를 더하지 않는다. 배경에 묻히면 \`outline\`을 쓴다.
+- 아이콘 색(\`color\`)을 덮어쓰지 않는다. 배경 없는 variant의 hover·pressed 표시가 같이 사라진다.
 
-| variant | 설명 |
+| variant | 쓰는 곳 |
 |---|---|
-| \`neutral\` | 배경 없음. Topbar·닫기 버튼 등 기본형. 상태는 아이콘 색(옅어짐) |
-| \`neutral-weak\` | 배경 없음, 아이콘이 두 톤 옅다(icon-tertiary). 목록 줄의 지우기처럼 내용 곁의 보조 동작. 상태는 아이콘 색(진해짐) |
-| \`secondary\` | bg-tertiary 배경. 중간 강조. Button secondary와 같은 면이다 |
-| \`primary\` | bg-primary 배경. 가장 강한 강조 |
-| \`outline\` | 흰 바탕에 얇은 테두리(border-default). **대체제다** |
+| \`neutral\` | 기본형. Topbar·닫기 버튼 등 |
+| \`neutral-weak\` | 리스트 행의 삭제처럼 콘텐츠 옆의 보조 동작 |
+| \`secondary\` | 중간 강조 |
+| \`primary\` | 가장 강한 강조 |
+| \`outline\` | 대체제다(아래 "variant 고르기") |
 
 **variant 고르기**
-되도록 \`primary\`·\`secondary\`·\`neutral\` 안에서 고른다. \`outline\`은 neutral로는 버튼이라는 것이
-안 읽히고, secondary를 쓰기에는 기본 기능일 때만 쓴다(편집기 항목 줄의 사진 올리기·색 고르기·편집).
+되도록 \`primary\`·\`secondary\`·\`neutral\` 안에서 고른다. \`outline\`은 neutral로는 버튼으로 읽히지 않고,
+secondary를 쓰기에는 기본 기능일 때만 쓴다(편집기 항목 행의 사진 업로드·색 선택·편집).
 
-**뒤로 가기 (2026-09-25)**
-- 아이콘은 \`ArrowLeft\`다. \`ChevronLeft\`·\`ChevronRight\`는 더보기·펼치기로 읽혀서 뒤로 가기에 쓰지 않는다
-- \`neutral\`이다. 제목 줄 안이든, 뒤로 가기 혼자 위 한 줄을 차지하든(상세·완료 화면) 줄이 따로 있어 배경에 묻히지 않는다
-- 그림 위에 띄우지 않는다. 띄워 봤다가 첫 그림을 가려 줄로 되돌렸다
+**뒤로 가기**
+- 아이콘은 \`ArrowLeft\`다. \`ChevronLeft\`·\`ChevronRight\`는 더보기·펼치기로 읽혀 뒤로 가기에 쓰지 않는다
+- \`neutral\`이다. 헤더(제목 행) 안이든, 뒤로 가기 혼자 상단 한 행을 차지하든(상세·완료 화면) 같다
+- 이미지 위에 겹쳐 표시하지 않는다. 첫 이미지를 가린다
 
 **로딩**
-\`loading\`을 주면 아이콘 자리에 스피너가 돌고 누를 수 없다. 흐려지지 않는다. 못 쓰는 버튼(disabled)이 아니라 일이 도는 중이다.
+\`loading\`을 주면 아이콘 영역에 스피너가 표시되고 누를 수 없다. 비활성(disabled)이 아니라 작업이 진행 중인 상태다.
 
-**배경 없는 단추는 상태를 아이콘 색으로 보인다 (2026-10-26)**
-- \`neutral\`·\`neutral-weak\`는 hover·pressed 때 배경 오버레이를 얹지 않고 아이콘 색만 바뀐다. 면이 없는데 \`bg-hover\`를 얹으면 없던 상자가 생겨 보여서다.
-- \`neutral\`은 옅어진다: \`icon-default\` → hover \`icon-hover\` → pressed \`icon-pressed\`.
-- \`neutral-weak\`는 이미 옅어 더 옅어질 자리가 없어 거꾸로 진해진다: \`icon-tertiary\` → hover \`icon-secondary\` → pressed \`icon-default\`.
-- 면이 있는 \`primary\`·\`secondary\`·\`outline\`은 지금처럼 오버레이 한 겹이다. 포커스 링·disabled·loading은 그대로다.
-- 쓰는 쪽이 \`color\`를 덮어쓰면 상태색도 같이 사라지니 덮지 않는다. 아래 "상태 (배경 없는 단추)"에서 본다.
-
-**모바일 hover 처리**
-\`@media (hover: none)\` 환경(터치 디바이스)에서는 hover 오버레이(neutral 계열은 hover 아이콘 색)가 표시되지 않는다. 눌림은 보인다.
+**상태**
+- 배경 없는 \`neutral\`·\`neutral-weak\`는 hover·pressed를 배경이 아니라 아이콘 색으로 보인다. \`neutral\`은 옅어지고, \`neutral-weak\`는 진해진다.
+- 배경이 있는 \`primary\`·\`secondary\`·\`outline\`은 오버레이 한 겹으로 보인다.
+- 터치 기기에서는 hover 표시가 없고 눌림만 보인다.
         `,
       },
     },
@@ -56,13 +51,13 @@ export default {
     size: {
       control: 'radio',
       options: ['sm', 'md'],
-      description: 'sm=36px / md=48px — Button 높이와 동일',
+      description: '같은 size의 Button과 높이가 같다',
     },
     variant: {
       control: 'radio',
       options: ['neutral', 'neutral-weak', 'secondary', 'primary', 'outline'],
     },
-    loading: { control: 'boolean', description: '스피너를 돌리고 누르지 못하게 한다' },
+    loading: { control: 'boolean', description: '스피너를 표시하고 누르지 못하게 한다' },
   },
 };
 
@@ -136,8 +131,8 @@ export const Loading = {
   ),
 };
 
-/* 스토리북에는 :hover를 고정하는 도구가 없어서, 위 두 줄은 상태 토큰을 직접 입혀 그린 견본이고
-   마지막 줄은 실제로 올리고 눌러 보는 단추다 */
+/* Storybook에서 :hover를 고정할 수 없어 위 두 행은 상태 토큰을 직접 입힌 견본이고,
+   마지막 행은 실제로 hover하고 누르는 버튼이다 */
 const stateRow = (variant, colors) => (
   <div style={{ display: 'flex', gap: 'var(--spacing-2)', alignItems: 'center' }}>
     <span className="text-label-sm" style={{ width: 96, color: 'var(--color-text-secondary)' }}>{variant}</span>
@@ -148,10 +143,10 @@ const stateRow = (variant, colors) => (
 );
 
 export const IconStates = {
-  name: '상태 (배경 없는 단추)',
+  name: '상태 (배경 없는 버튼)',
   parameters: {
     controls: { disable: true },
-    docs: { description: { story: '배경 없는 neutral·neutral-weak는 hover·pressed를 배경이 아니라 아이콘 색으로 보인다(2026-10-26). 견본은 왼쪽부터 기본·hover·pressed. 마지막 줄은 직접 올리고 눌러 본다.' } },
+    docs: { description: { story: '배경 없는 neutral·neutral-weak는 hover·pressed를 아이콘 색으로 보인다. 예시는 왼쪽부터 기본·hover·pressed, 마지막 행은 직접 hover하고 눌러 본다.' } },
   },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-3)' }}>

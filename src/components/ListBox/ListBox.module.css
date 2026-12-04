@@ -3,12 +3,11 @@
   flex-direction: column;
   padding: var(--spacing-1);
   border: 1px solid var(--color-border-default);
-  /* 2xl(24)이면 위 제목과 왼쪽 선이 어긋나 보여 두 단 낮췄다(2026-10-28 주인장) */
   border-radius: var(--radius-lg);
   background: var(--color-bg-default);
 }
 
-/* 줄 둥글기는 상자 16에서 안쪽 4를 뺀 md(12). 눌렸을 때 상자 모서리와 나란하다 */
+/* 행 radius = 박스 radius - padding(16 - 4). pressed 배경이 박스 모서리와 나란하다 */
 .row {
   display: flex;
   align-items: center;

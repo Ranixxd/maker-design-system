@@ -12,7 +12,7 @@
   text-decoration: none;
 }
 
-/* Clickable state. href를 주면 링크(a)로 선다(2026-10-28) */
+/* Clickable state */
 a.item { cursor: pointer; }
 button.item {
   cursor: pointer;
@@ -34,17 +34,12 @@ button.item:active {
   border-radius: var(--radius-sm);
 }
 
-/* 촘촘한 목록 (size="sm"). 한 줄짜리 항목이 여러 개 쌓이는 창 안 목록.
-   normal 52px는 서랍·설정처럼 몇 개 안 되는 줄 기준이라, 열 줄쯤 쌓이면 사이가 벌어져 보인다.
-   부제(sub)는 두 줄이라 들어가지 않는다.
-   좌우 여백은 위아래(44px에서 글줄을 뺀 약 12px)와 같게 12px로 둔다(2026-09-17) */
 .normal.sm {
   height: 44px;
   padding: 0 var(--spacing-3);
 }
 
-/* ── Box ── 옵션 카드(2026-10-28, 덕꾸 앱 OptionCard와 같다). 흰 면, border-default 1, 둥글기 2xl, 안쪽 16.
-   오른쪽 그림(media)이 있으면 높이 120 이상으로 서서 위아래가 넉넉하다 */
+/* ── Box ── */
 .box {
   box-sizing: border-box;
   padding: var(--spacing-4);
@@ -56,14 +51,11 @@ button.item:active {
               background-color var(--motion-duration-short-3) var(--motion-easing-standard);
 }
 
-/* 카드 제목은 heading-xs(목록 줄보다 한 단 굵다), 설명은 body-sm secondary이고 줄을 넘긴다.
-   카드는 "고르는 것"이라 제목이 먼저 읽혀야 한다. 한 줄이 아니라 한 덩이로 읽히는 자리라 둘을 넉넉히 띄운다 */
 .box .label { font-weight: var(--font-weight-semibold); line-height: var(--line-height-heading); white-space: normal; }
 .box .sub { white-space: normal; }
 .box .content { gap: var(--spacing-2); align-self: center; }
 .box:has(.media) { min-height: 120px; }
 
-/* 카드에는 hover·눌림 표시를 두지 않는다(2026-09-18 사용자). 고르는 카드라 이미 눌러야 할 것으로 읽힌다 */
 button.box:hover, button.box:active { border-color: var(--color-border-default); background-color: transparent; }
 
 /* ── Slots ── */
@@ -100,7 +92,6 @@ button.box:hover, button.box:active { border-color: var(--color-border-default);
   text-overflow: ellipsis;
 }
 
-/* 줄 오른쪽 그림. 글자 칸과 달리 줄어들지 않고, 카드에서도 세로 가운데에 선다 */
 .media {
   display: flex;
   align-items: center;
@@ -115,7 +106,6 @@ button.box:hover, button.box:active { border-color: var(--color-border-default);
   color: var(--color-icon-secondary);
 }
 
-/* 터치 디바이스에서 hover 오버레이 무시 */
 @media (hover: none) {
   button.item:hover { background-color: transparent; }
   button.box:hover {

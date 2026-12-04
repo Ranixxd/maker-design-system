@@ -8,7 +8,7 @@
   flex-shrink: 0;
 }
 
-/* 진짜 입력은 보이지 않게 두고 키보드·읽어 주기만 맡긴다 */
+/* 실제 input은 보이지 않게 두고 키보드·스크린 리더만 맡긴다 */
 .input {
   position: absolute;
   inset: 0;
@@ -17,7 +17,6 @@
   cursor: inherit;
 }
 
-/* 크기는 40×24. 칩(sm) 줄 높이 안에 들어오고 손가락 끝으로 누를 만하다 */
 .track {
   position: relative;
   width: 40px;
@@ -41,7 +40,6 @@
 .input:checked + .track .thumb { transform: translateX(16px); }
 .input:focus-visible + .track { outline: 2px solid var(--color-bg-primary); outline-offset: 2px; }
 
-/* 못 누르는 상태는 Button·Checkbox와 같다(투명도로 낮춘다) */
 .disabled {
   opacity: 0.5;
   cursor: not-allowed;

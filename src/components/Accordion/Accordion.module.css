@@ -22,7 +22,6 @@
   word-break: keep-all;
 }
 
-/* 여는 표시. 닫혔을 때 +, 열리면 세로줄이 사라져 -가 된다 */
 .icon {
   flex: 0 0 auto;
   position: relative;

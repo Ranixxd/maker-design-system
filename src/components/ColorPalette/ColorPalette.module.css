@@ -1,11 +1,8 @@
-/* 사진 칸 메뉴는 패널 여백·폭을 MenuItem에 맡긴다.
-   팔레트는 대개 편집 화면(EditFrame)이나 저장 창 같은 창 안에 서 있다. 팝오버는 body로 나가므로
-   기본 겹(--z-anchored)이면 그 창 뒤에 깔린다. 창과 같은 겹을 쓰고 DOM에서 뒤(body 끝)라 위에 뜬다 */
+/* Popover는 body로 포털되므로 모달(EditFrame·저장 창) 위에 뜨도록 모달과 같은 z-index를 쓴다 */
 .menuPop {
   z-index: var(--z-modal);
 }
 
-/* 사진을 불러오는 동안 사진 칸에 도는 표시(앱은 같은 자리에 ActivityIndicator) */
 .spin {
   width: 18px;
   height: 18px;

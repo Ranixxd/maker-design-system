@@ -3,14 +3,14 @@ import styles from './ListItem.module.css';
 
 export default function ListItem({
   variant = 'normal',
-  size = 'md',          // 'md' | 'sm'. sm은 normal에서만 (44px)
+  size = 'md',
   icon,
   label,
   sub,
   trailing,
-  media,                // 줄 오른쪽에 서는 그림(옵션 카드의 움직이는 그림). 크기는 넘기는 쪽이 정한다
+  media,
   onClick,
-  href,                 // 주면 링크(a)로 그린다(2026-10-28). 옵션 카드가 제 페이지를 가리킬 때(짤 만들기 목록). 크롤러가 따라간다
+  href,
   className,
   ...props
 }) {

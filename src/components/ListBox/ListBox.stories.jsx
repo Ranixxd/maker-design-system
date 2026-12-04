@@ -7,23 +7,21 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `목록 상자(2026-10-27, 덕꾸 앱 ListBox를 옮겼다).
+        component: `리스트 박스. 어느 배경 위에서나 쓴다. 행 사이에 구분선을 긋지 않는다.
 
-흰 면에 \`border-default\` 1, 둥글기 \`radius-lg\`, 안쪽 4. **어느 바탕 위에서나 쓴다.** 줄 사이에 선을 긋지 않는다.
+### 행 (ListBoxItem)
 
-### 줄 (ListBoxItem)
+- 누르는 동안만 pressed 상태가 표시된다
+- 날짜 같은 보조 정보는 \`sub\`로 \`label\` 아래에 둔다
+- 끝의 [⋯]는 \`trailing\`에 넘긴다. 행 버튼 밖에 따로 배치된다(버튼 안에 버튼을 넣을 수 없다)
 
-- 줄은 투명하고, **누르는 동안만** \`bg-pressed\`. 줄 둥글기는 \`radius-md\`(상자 16 − 안쪽 4). 2xl이면 위 레이블과 왼쪽 선이 어긋나 보여 두 단 낮췄다(2026-10-28)
-- 이름은 \`label-md\` 하나. 날짜처럼 딸린 것은 \`sub\`로 이름 아래(\`label-sm\` secondary, 이름과 4 띄운다)
-- 끝의 [⋯]는 \`trailing\`. 줄 단추 밖에 따로 선다(단추 안에 단추를 넣을 수 없다)
+### 그룹 위 레이블
 
-### 묶음 위 레이블
-
-\`heading-xs\`, 상자와 12 띄운다. 레이블은 쓰는 쪽이 둔다.
+레이블은 사용처가 둔다. \`heading-xs\`, ListBox와 간격 12를 둔다.
 
 ### MenuItem과 바꿔 쓰지 않는다
 
-MenuItem은 팝오버·시트 안의 고르기 줄이고, 이것은 화면에 놓이는 목록이다.`,
+MenuItem은 Popover·시트 안의 선택 항목이고, ListBox는 화면에 배치되는 리스트다.`,
       },
     },
   },
@@ -43,7 +41,7 @@ export const Default = {
 };
 
 export const 레이블과함께 = {
-  name: '묶음 위 레이블',
+  name: '그룹 위 레이블',
   render: () => (
     <div style={{ width: 340, display: 'grid', gap: 'var(--spacing-3)' }}>
       <h3 className="text-heading-xs" style={{ margin: 0 }}>보관한 테마</h3>

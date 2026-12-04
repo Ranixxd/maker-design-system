@@ -22,18 +22,15 @@ export default {
     docs: {
       description: {
         component: `
-프로필 사진 동그라미(2026-10-12 사용자). 유저 템플릿 상세와 배경 자랑 상세의 작성자 줄(사진, 이름, 최애)에 선다.
+원형 프로필 사진. 유저 템플릿 상세와 배경 자랑 상세의 작성자 행(사진, 이름, 최애)에 표시된다.
 
-- 사진이 없거나 못 불러오면 \`fallback\`(쓰는 쪽의 기본 그림)을 띄운다. 기본 그림은 쓰는 쪽이 가진다
-- 모서리는 \`radius-full\`, 그림이 들어가는 곳이라 가장자리는 \`border-subtle\` 한 줄
-- 목록 카드에는 두지 않는다. 사진·최애는 상세에서 본다
+- 사진이 없거나 못 불러오면 \`fallback\`을 띄운다. 기본 이미지는 사용처가 넘긴다
+- 리스트 카드에는 두지 않는다. 사진·최애는 상세에서 본다
 
 **size**
-- \`sm\` (24px): 작성자 줄의 이름 옆
-- \`md\` (40px): 이름을 두 줄로 쌓는 자리
-- \`lg\` (64px): 내 사진. 내 프로필 줄(목록)과 내 프로필 화면(상세)이 같은 크기를 쓴다
-
-앱(덕꾸)은 같은 이름·크기로 \`components/Avatar.tsx\`를 따로 둔다.
+- \`sm\`: 작성자 행의 이름 옆
+- \`md\`: 이름을 두 줄로 쌓는 영역
+- \`lg\`: 내 사진. 내 프로필 행(리스트)과 내 프로필 화면(상세)이 같은 크기를 쓴다
         `,
       },
     },
@@ -43,7 +40,7 @@ export default {
   },
 };
 
-export const Empty = { name: '기본 그림', args: { size: 'sm', fallback: EMPTY } };
+export const Empty = { name: '기본 이미지', args: { size: 'sm', fallback: EMPTY } };
 export const Photo = { name: '사진', args: { size: 'sm', src: PHOTO, fallback: EMPTY } };
 export const Sizes = {
   name: '크기',

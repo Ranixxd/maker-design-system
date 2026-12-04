@@ -9,24 +9,24 @@ export default {
     docs: {
       description: {
         component: `
-리스트 항목 컴포넌트. 두 가지 variant를 제공한다.
+리스트 항목 컴포넌트. 두 가지 variant가 있다.
 
-**variant 선택 기준**
-- \`normal\` — 사이드바 메뉴, 설정 항목처럼 **세로로 나열되는 목록**에 사용
-- \`box\` — 이미지 불러오기 / 직접 만들기처럼 **사용자가 선택해야 하는 옵션 카드**에 사용(2026-10-28 덕꾸 앱 OptionCard와 같게). 흰 면, \`border-default\` 1, 둥글기 \`radius-2xl\`, 안쪽 16. 제목은 heading-xs 굵기, 설명은 body-sm secondary로 줄을 넘긴다. \`media\`가 있으면 높이 120 이상. 카드 사이는 쓰는 쪽이 8 띄운다. \`href\`를 주면 링크로 선다
+**variant 선택**
+- \`normal\` — 사이드바 메뉴, 설정 항목처럼 세로로 나열되는 리스트에 사용한다
+- \`box\` — 이미지 불러오기 / 직접 만들기처럼 사용자가 선택하는 옵션 카드에 사용한다. 카드 사이 간격 8은 사용처가 둔다. 페이지 이동(링크)은 \`onClick\`이 아니라 \`href\`를 사용한다
 
 **size (normal에서만)**
-- \`md\` 52px: 서랍·설정처럼 몇 줄 안 되는 목록
-- \`sm\` 44px, 좌우 여백 12px: 창 안에서 한 줄짜리 항목이 여럿 쌓이는 목록(내 테마 목록). 부제(sub)는 넣지 않는다
+- \`md\`: Drawer·설정처럼 항목이 몇 개 안 되는 리스트
+- \`sm\`: 한 줄짜리 항목이 여럿 쌓이는 리스트(내 테마 목록). 부제(\`sub\`)는 넣지 않는다
 
-**media (오른쪽 그림)**
-카드 오른쪽에 그림을 두려면 \`media\`에 넘긴다(말풍선 만들기의 움직이는 그림). 크기는 넘기는 쪽이 정하고,
-줄이 좁아져도 줄어들지 않는다. 카드에서는 세로 가운데에 선다. 화살표·뱃지 같은 작은 것은 \`trailing\`이다.
+**media (오른쪽 이미지)**
+카드 오른쪽에 이미지를 두려면 \`media\`에 넘긴다(말풍선 만들기의 애니메이션 이미지). 크기는 사용처가 정하고,
+항목 폭이 좁아져도 줄어들지 않는다. 화살표·뱃지 같은 작은 것은 \`trailing\`이다.
 
-**trailing 규칙**
-- \`"chevron"\` — 다음 화면으로 이동 시
-- ReactNode — 뱃지, 스위치 등 커스텀 요소
-- undefined — trailing 없이 left-content만 표시
+**trailing**
+- \`"chevron"\` — 다음 화면으로 이동할 때
+- ReactNode — 뱃지, 스위치 등
+- 없음 — 왼쪽 콘텐츠만 둔다
         `,
       },
     },
@@ -36,10 +36,11 @@ export default {
       control: 'radio',
       options: ['normal', 'box'],
     },
-    size: { control: 'radio', options: ['md', 'sm'], description: 'normal에서만. sm=44px' },
+    size: { control: 'radio', options: ['md', 'sm'], description: 'normal에서만' },
     label: { control: 'text' },
     sub: { control: 'text', description: 'box variant에서 주로 사용하는 부가 설명' },
     trailing: { control: 'text', description: '"chevron" 또는 ReactNode' },
+    href: { control: 'text', description: '페이지 이동(링크)은 `onClick`이 아니라 `href`를 사용한다' },
   },
 };
 

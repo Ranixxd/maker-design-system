@@ -9,44 +9,38 @@ export default {
     docs: {
       description: {
         component: `
-알약 모양의 작은 고르개. **여럿 중 하나를 걸러 보는 자리**에 선다
-(이모지 분류, 말풍선 색, 좋아하는 색, 편집 패널 구역).
+알약 모양의 작은 선택 컨트롤. 여럿 중 하나로 필터링하는 곳에 쓴다(이모지 분류, 말풍선 색, 좋아하는 색, 편집 패널 구역).
 
 **Chip과 SegmentedControl 가르기**
-- 칸이 늘어날 수 있고, 넘치면 가로로 굴린다 → **Chip**
-- 두셋이 한 줄을 꽉 채워 나눠 갖는다 → **SegmentedControl**
-- 먼저 볼 것은 칸 수가 아니라 **무엇을 바꾸나**다(2026-10-12 사용자). 같은 종류의 글을 분류로 걸러 보면
-  칸이 둘이어도 Chip(업데이트 소식의 기능·약관), 같은 자리에서 다른 화면·모드로 바꾸면 SegmentedControl(만들기|자랑)
+- 먼저 볼 것은 항목 수가 아니라 무엇을 바꾸나다. 같은 종류의 콘텐츠를 분류로 필터링하면 항목이 둘이어도 Chip(업데이트 소식의 기능·약관), 같은 영역에서 다른 화면·모드로 전환하면 SegmentedControl(만들기|자랑)
+- 항목이 늘어날 수 있고 넘치면 가로 스크롤하면 Chip, 2~3개가 한 행을 꽉 채워 나눠 가지면 SegmentedControl
 
-**쓰지 않는 곳**: 눌러서 이동만 하는 것. 그건 링크나 Button이다. Chip은 고른 상태가 남는다.
+**쓰지 않는 곳**: 눌러서 이동만 하는 것. 그건 링크나 Button이다. Chip은 선택 상태(\`selected\`)가 유지된다.
 
-**지우기 붙은 칩**(\`onRemove\`, 2026-10-13): \`[레이어 2 ×]\`처럼 칩 안 오른쪽에 ×가 선다. 더하고 빼는 칩 줄(배경 만들기 레이어)에 쓴다.
-×는 칩 글자색을 따르고(고른 칩이면 흰색) 누름 영역은 24다. \`removeLabel\`에 무엇을 지우는지 적는다.
-칩 모서리에 ×를 걸치면(CornerButton) 옆 칩과 붙어 잘못 누르기 쉬웠다(사용자). 칩에는 CornerButton을 쓰지 않는다
+**지우기 붙은 칩**(\`onRemove\`): 칩 안 오른쪽에 ×가 표시된다. 추가·삭제하는 칩 행(배경 만들기 레이어)에 쓴다. \`removeLabel\`에 무엇을 지우는지 적는다.
+칩에는 CornerButton을 쓰지 않는다. 옆 칩과 붙어 잘못 누르기 쉽다.
 
-**색 점 칩**(\`swatch\`, 2026-11-02): 색으로 거르는 칩은 이모지 대신 글자 앞에 색 점을 둔다. 하트 이모지는 여덟 색 남짓이라 베이지·남색·민트를 못 나타낸다.
-점의 칠은 그림 내용의 색이라 쓰는 쪽이 값을 준다(토큰이 아니다). 바탕에 묻히는 흰색이 있어 점에는 늘 \`border-subtle\` 테두리가 선다.
-\`leading\`과 함께 주지 않는다. 처음 쓰는 곳은 배경화면 자랑 색 필터다
+**색 점 칩**(\`swatch\`): 색으로 거르는 칩은 이모지 대신 레이블 앞에 색 점을 둔다. 점의 색은 이미지 콘텐츠의 색이라 사용처가 값을 준다(토큰이 아니다). \`leading\`과 함께 주지 않는다.
 
-**여러 개를 늘어놓고 하나를 고르는 줄은 \`ChipGroup\`이다**(2026-10-14). 간격·넘기기·끝 여백을 그 부품이 갖는다.
-그 밖에 손으로 늘어놓을 때는 부모가 \`display:flex; gap: var(--spacing-1)\`로 줄을 만들고,
-넘치면 \`overflow-x:auto\`로 굴린다. Chip 자신은 줄바꿈하지 않는다.
-2026-09-21에 8px에서 4px로 줄였다. 칩은 테두리가 있어 8px면 한 줄이 아니라 낱개로 흩어져 보인다.
-
-**모양**: 평소에는 테두리 없이 \`bg-tertiary\` 바탕에 \`text-secondary\` 글자, 고르면 같은 바탕에 \`border-primary\` 테두리가 서고 글자가 \`text-default\`가 된다(2026-10-20 사용자).
-10-13~10-20에는 안 고른 칩이 \`border-default\` 테두리에 빈 바탕이었다. 10-06~10-13에는 고르면 \`bg-primary\`(검정)로 채웠다. 09-29~10-06에는 고른 칩에도 테두리가 없어 고른 것이 티가 안 났다.
+**여럿을 나열하고 하나를 선택하는 행은 \`ChipGroup\`을 쓴다.** 그 밖에 직접 나열할 때는 부모 컨테이너가 \`display:flex; gap: var(--spacing-1)\`로 행을 만들고,
+넘치면 \`overflow-x:auto\`로 스크롤한다. Chip 자신은 줄바꿈하지 않는다.
         `,
       },
     },
   },
-  argTypes: { selected: { control: 'boolean' }, children: { control: 'text' } },
+  argTypes: {
+    selected: { control: 'boolean' },
+    children: { control: 'text' },
+    leading: { description: '레이블 앞에 두는 이모지 등 작은 요소.' },
+    onRemove: { description: '주면 칩 안 오른쪽에 ×가 표시된다. 칩을 지우는 동작에만 쓴다.' },
+  },
 };
 
 export const Default = { name: '기본', args: { children: '표정' } };
-export const Selected = { name: '고른 것', args: { children: '표정', selected: true } };
+export const Selected = { name: '선택됨(selected)', args: { children: '표정', selected: true } };
 
 export const Row = {
-  name: '한 줄에 여럿',
+  name: '한 행에 여럿',
   parameters: { controls: { disable: true } },
   render: () => {
     const [cur, setCur] = useState('all');
@@ -62,7 +56,7 @@ export const Row = {
 };
 
 export const WithLeading = {
-  name: '앞에 그림',
+  name: '앞에 이모지(leading)',
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'flex', gap: 'var(--spacing-1)' }}>
@@ -73,7 +67,7 @@ export const WithLeading = {
 };
 
 export const WithSwatch = {
-  name: '색 점',
+  name: '색 점(swatch)',
   parameters: { controls: { disable: true } },
   render: () => {
     const [on, setOn] = useState(new Set(['분홍색']));

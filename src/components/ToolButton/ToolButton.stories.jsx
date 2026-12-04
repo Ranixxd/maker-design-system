@@ -9,27 +9,32 @@ export default {
     docs: {
       description: {
         component: `
-그림 아래 이름이 붙는 세로 단추. **도구 줄에 여럿이 나란히 설 때** 쓴다(이미지 만들기 툴바).
+아이콘 아래 레이블이 붙는 세로 버튼. **툴바에 여럿이 나란히 배치될 때** 쓴다(이미지 만들기 툴바).
 
 **Button과 가르기**
-- 글자로 무엇을 하는지 말하는 한 줄짜리 → **Button**
-- 그림이 먼저 눈에 들어오는 도구, 여럿이 줄지어 선다 → **ToolButton**
+- 텍스트 레이블로 무엇을 하는지 말하는 한 줄짜리 → **Button**
+- 아이콘이 먼저 눈에 들어오는 도구, 여럿이 한 행으로 배치된다 → **ToolButton**
 
-**켜고 끄는 도구**(크기 가이드처럼)는 \`active\`를 준다. 켜지면 Chip을 고른 때처럼 옅은 회색 바탕에 기본 글자가 되고(2026-10-01, 전에는 옅은 보라 바탕에 보라 글자),
-\`aria-pressed\`로 낭독기에도 켜짐이 전해진다. 늘 떠 있는 말풍선(툴팁)은 달지 않는다. 안내가 아니라 장식이 된다.
+**켜고 끄는 도구**(크기 가이드처럼)는 \`active\`를 준다. \`aria-pressed\`로 스크린 리더에도 활성 상태가 전해진다. 항상 표시되는 툴팁은 달지 않는다.
 
-이름이 길면 \`wide\`로 폭을 준다. 줄을 접지 않는다.
+레이블이 길면 \`wide\`로 너비를 넓힌다. 줄바꿈하지 않는다.
         `,
       },
     },
   },
-  argTypes: { label: { control: 'text' }, active: { control: 'boolean' }, wide: { control: 'boolean' } },
+  argTypes: {
+    label: { control: 'text' },
+    active: { control: 'boolean' },
+    wide: { control: 'boolean' },
+    icon: { control: 'text', description: 'Icon에 등록된 아이콘 이름' },
+    iconNode: { control: false, description: 'Icon에 없는 그림을 직접 넣을 때. 주면 `icon`보다 우선한다' },
+  },
 };
 
 export const Default = { name: '기본', args: { icon: 'Image', label: '내 사진' } };
 
 export const Toolbar = {
-  name: '도구 줄',
+  name: '툴바',
   parameters: { controls: { disable: true } },
   render: () => {
     const [on, setOn] = useState(true);
@@ -44,4 +49,4 @@ export const Toolbar = {
   },
 };
 
-export const Wide = { name: '이름이 길 때', args: { icon: 'Check', label: '기본과 위치 맞추기', wide: true } };
+export const Wide = { name: '레이블이 길 때', args: { icon: 'Check', label: '기본과 위치 맞추기', wide: true } };

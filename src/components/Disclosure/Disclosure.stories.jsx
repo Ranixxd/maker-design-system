@@ -8,26 +8,19 @@ export default {
     docs: {
       description: {
         component: `
-글자 하나를 누르면 아래로 짧은 안내가 펼쳐지는 작은 토글. 앞의 ▸가 열리면 90도 돌아 ▾가 된다.
-켜고 끄는 설정은 Switch다. 이것은 글을 펼칠 뿐이다.
+제목 텍스트를 누르면 아래로 짧은 안내가 펼쳐지는 작은 토글. 내용을 펼칠 뿐이고, 켜고 끄는 설정은 Switch다.
 
-**언제 쓰나**: 본문 곁에 붙는 보조 안내, 그리고 페이지 맨 아래 푸터처럼 질문이 많이 쌓이는 곳(2026-11-26).
-**Accordion과 다른 점**: Accordion은 칸마다 선과 넓은 여백이 있는 본문 크기의 목록이고,
-이것은 선 없이 글자 한 줄 크기로 선다. 질문이 몇 개뿐이고 그 자체가 읽을거리면 Accordion,
-많이 쌓이거나 곁다리 안내면 이것을 쓴다. 한 목록 안에서 둘을 섞지 않는다.
+**언제 쓰나**: 본문 옆에 붙는 보조 안내, 그리고 페이지 맨 아래 푸터처럼 질문이 많이 쌓이는 곳.
+**Accordion과 가르기**: 질문이 몇 개뿐이고 그 자체가 읽을거리면 Accordion, 많이 쌓이거나 부가 안내면 이것을 쓴다. 한 목록 안에서 둘을 섞지 않는다.
 
-**여러 개를 늘어놓을 때**는 감싸는 요소가 사이를 spacing-4로 띄운다.
+**여러 개를 나열할 때**는 부모 컨테이너가 간격을 spacing-4로 둔다.
 
-**내용 자리에는 무엇이든 넣는다.** 글자는 text-body-sm·text-secondary를 물려받는다.
-바로 아래 문단(p)끼리는 사이가 spacing-3으로 벌어지고, 다른 요소는 간격을 건드리지 않는다.
-줄 목록이나 그림처럼 제 모양이 있는 것은 제 글자·색을 스스로 정한다.
+**내용 영역(\`children\`)에는 무엇이든 넣는다.** 리스트나 이미지처럼 자체 스타일이 있는 것은 텍스트 스타일·색을 스스로 정한다.
 
-**자리는 둘이다.** 기본은 글자 크기만큼만 눌리는 한 줄로, 본문 곁 안내나 푸터에 선다.
-편집 패널처럼 줄이 이어진 목록 안에 설 때는 \`full\`을 준다. 제목이 줄 끝까지 눌리고
-위아래로 spacing-3을 띄워 옆 줄과 높이를 맞춘다. 줄 사이의 선은 목록이 긋는다.
-그 밖의 자리 맞춤(바깥 여백, 가운데 정렬)은 쓰는 쪽 className으로 한다.
+**배치는 둘이다.** 기본은 본문 옆 안내나 푸터에 놓이는 한 줄이다. 편집 패널처럼 행이 이어진 리스트 안에 놓일 때는 \`full\`을 준다. 제목의 클릭 영역이 행 끝까지 늘어난다.
+행 사이 구분선은 리스트가 긋는다. 그 밖의 배치(바깥 여백, 가운데 정렬)는 사용처 className으로 한다.
 
-**내용은 닫혀 있어도 DOM에 남는다.** details 안에 두어 검색 엔진이 읽는다.
+**내용은 닫혀 있어도 DOM에 남는다.** 검색 엔진이 읽는다.
 
 **쓰지 않는 곳**: 눌러서 다른 화면으로 가는 것(링크), 켜고 끄는 것(Switch).
         `,
@@ -38,6 +31,8 @@ export default {
     title: { control: 'text' },
     defaultOpen: { control: 'boolean' },
     full: { control: 'boolean' },
+    open: { description: '열림을 사용처가 제어할 때 준다. `onToggle`과 함께 준다. 주지 않으면 부품이 자체 상태로 연다.' },
+    onToggle: { description: '바뀐 열림 값(true/false)을 받는다.' },
   },
 };
 
@@ -47,7 +42,7 @@ export const Default = {
 };
 
 export const Opened = {
-  name: '열린 것',
+  name: '열린 상태(defaultOpen)',
   args: {
     title: '다운로드 창이 안 떠요',
     defaultOpen: true,
@@ -61,7 +56,7 @@ export const Opened = {
 };
 
 export const List = {
-  name: '늘어놓은 목록',
+  name: '여러 개 나열',
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--spacing-4)' }}>
@@ -78,7 +73,7 @@ const Row = ({ children }) => (
 );
 
 export const Full = {
-  name: '줄 목록 안(full)',
+  name: '리스트 안(full)',
   parameters: { controls: { disable: true } },
   render: () => (
     <div style={{ maxWidth: 360 }}>

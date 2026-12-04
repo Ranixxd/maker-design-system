@@ -8,30 +8,27 @@ export default {
     docs: {
       description: {
         component: `
-제목 한 줄. 페이지 맨 위, 창 머리, 본문 중간 구역 어디에나 선다.
-자리가 아니라 역할로 부르는 이름이라 Header·Top이 아니라 Title이다.
+제목 한 줄. 페이지 상단, 모달 헤더, 본문 중간 섹션 어디에나 배치한다.
 
 **size**
-| 값 | 글자 | 쓰는 곳 |
-|---|---|---|
-| \`lg\` | text-heading-md 24px | 페이지 머리 (템플릿 페이지 등) |
-| \`md\` | text-heading-sm 20px | 본문 큰 제목 |
-| \`sm\` | text-heading-xs 15px | 창 머리(LayerPopup, 2026-09-18 md에서 내림), 본문 안 작은 제목 (말풍선 만들기 1단계 등) |
+| 값 | 쓰는 곳 |
+|---|---|
+| \`lg\` | 페이지 헤더(템플릿 페이지 등) |
+| \`md\` | 본문 큰 제목 |
+| \`sm\` | 모달 헤더(LayerPopup), 본문 안 작은 제목(말풍선 만들기 1단계 등) |
 
 **조합**
-- \`icon\`: 제목 글자 바로 옆 아이콘 단추(neutral-weak). 도움말(?)처럼 제목에 딸린 것. lg·md 제목은 48px(아이콘 24px), sm 제목은 36px(아이콘 20px)
-  도움말 내용은 누르면 LayerPopup으로 연다. icon은 단추 속성만 받아 Popover를 달 수 없다. 옆에 단추를 따로 세우면 제목 줄 높이가 48px로 커져 같은 머리끼리 자리가 어긋난다(2026-09-24, 카톡테마 메이커 템플릿·냉장고 페이지 머리)
-- \`action\`: 제목 바로 옆 글자 단추(secondary sm). 제목과 한 묶음인 동작(말풍선 복붙)
-- \`description\`: 제목 아래 설명 한 줄(text-body-sm, text-secondary). 페이지 머리의 설명도 이것을 쓴다. 따로 15px로 그리지 않는다(2026-09-24)
+- \`icon\`: 제목 텍스트 바로 옆 아이콘 버튼. 도움말(?)처럼 제목에 딸린 것.
+  도움말 내용은 누르면 LayerPopup으로 연다(icon은 버튼 속성만 받아 Popover를 달 수 없다). 제목 옆에 버튼을 따로 배치하지 않는다. 헤더끼리 위치가 어긋난다
+- \`action\`: 제목 바로 옆 텍스트 버튼. 제목과 한 묶음인 동작(말풍선 복붙)
+- \`description\`: 제목 아래 설명 한 줄. 페이지 헤더의 설명도 이것을 쓰고 따로 그리지 않는다
 
-icon과 action은 모양부터 달라 위계가 갈린다. 더 중요한 기능을 action에 둔다.
+icon과 action은 위계가 갈린다. 더 중요한 기능을 action에 둔다.
 
-**Title에 넣지 않는 것**
-페이지 머리 오른쪽 끝에 서는 단추(템플릿 페이지 [올리기] 등)는 제목과 묶이지 않는 별도 요소다. Title 밖에서 쓰는 쪽이 배치한다.
+**Title에 넣지 않는 것**: 페이지 헤더 오른쪽 끝에 놓이는 버튼(템플릿 페이지 [올리기] 등)은 제목과 묶이지 않는 별도 요소다. Title 밖에서 사용처가 배치한다.
 
-**가운데 정렬 (align="center")**
-제목 글자와 아이콘·단추가 한 덩어리로 가운데에 선다. 아이콘·단추는 흐름 안에서 제 자리를 차지하고, 글자 위에 겹쳐 띄우지(absolute) 않는다(2026-10-25 주인장).
-그래서 아이콘이 있으면 글자는 아이콘 몫의 반만큼 왼쪽으로 비낀다. 글자가 정확히 한가운데여야 하는 창 머리라면 아이콘을 Title에 넣지 않고 머리 양옆 칸에 둔다(LayerPopup \`headerStart\`).
+**가운데 정렬(\`align="center"\`)**: 제목 텍스트와 아이콘·버튼이 한 묶음으로 가운데 정렬된다. 아이콘이 있으면 텍스트가 정중앙에서 조금 벗어난다.
+텍스트가 정확히 정중앙이어야 하는 모달 헤더라면 아이콘을 Title에 넣지 않고 헤더 양옆 슬롯에 둔다(LayerPopup \`headerStart\`).
         `,
       },
     },
@@ -41,6 +38,8 @@ icon과 action은 모양부터 달라 위계가 갈린다. 더 중요한 기능�
     align: { control: 'radio', options: ['start', 'center'] },
     children: { control: 'text' },
     description: { control: 'text' },
+    icon: { description: 'IconButton props 객체(`{ icon, \'aria-label\', onClick }` 등).' },
+    action: { description: 'Button props 객체. 버튼 텍스트는 `label`로 준다(`{ label, onClick }`).' },
   },
   decorators: [(Story) => <div style={{ maxWidth: 420 }}><Story /></div>],
 };
@@ -65,7 +64,7 @@ export const WithIcon = {
 };
 
 export const WithAction = {
-  name: '단추',
+  name: '버튼',
   args: { children: '1단계', size: 'sm', action: { label: '말풍선 복붙💬', onClick: () => {} } },
 };
 

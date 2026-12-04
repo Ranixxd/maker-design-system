@@ -1,5 +1,4 @@
-/* 손가락이 닿는 높이는 32px이고, 그 가운데에 4px 막대가 선다.
-   막대와 손잡이는 브라우저마다 가짜 요소 이름이 달라 두 벌로 적는다(webkit·moz) */
+/* track·thumb 가상 요소 이름이 브라우저마다 달라 webkit·moz 두 벌로 적는다 */
 .slider {
   -webkit-appearance: none;
   appearance: none;
@@ -28,7 +27,7 @@
     var(--color-border-strong) var(--p) 100%);
 }
 
-/* 손잡이 20px. 막대(4px) 가운데에 오게 webkit은 -8px 올린다 */
+/* webkit thumb은 트랙 세로 가운데에 오지 않아 margin-top으로 올린다 */
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
@@ -51,7 +50,6 @@
   transition: transform var(--motion-duration-short-3) var(--motion-easing-standard);
 }
 
-/* 잡고 있는 동안 손잡이를 조금 키워 손가락 밑에서도 잡힌 것을 안다 */
 .slider:active:not(:disabled)::-webkit-slider-thumb { transform: scale(1.15); }
 .slider:active:not(:disabled)::-moz-range-thumb { transform: scale(1.15); }
 
@@ -65,7 +63,6 @@
   outline-offset: 2px;
 }
 
-/* 못 쓰는 상태는 Button과 같은 방식이다(투명도로 낮춘다) */
 .slider:disabled {
   opacity: 0.5;
   cursor: not-allowed;

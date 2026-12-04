@@ -1,11 +1,9 @@
-/* 칸 사이 12. 둘레 여백은 담는 쪽(시트 본문)이 준다 */
 .grid {
   display: grid;
   grid-template-columns: repeat(var(--select-grid-columns, 3), minmax(0, 1fr));
   gap: var(--spacing-3);
 }
 
-/* 회색 면 칸. 글자는 가운데, 길면 칸 안에서 접는다 */
 .item { /* text-label-lg */
   height: 64px;
   padding: 0 var(--spacing-2);
@@ -22,10 +20,8 @@
 }
 .ratio { height: auto; padding: var(--spacing-2); }
 .item:active { opacity: .7; }
-/* 고른 칸은 SelectTile과 같은 primary 2다 */
 .item[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--color-border-primary); }
 
-/* 고른 차례 번호. 고른 테두리와 같은 primary 면에 흰 글자, 칸 오른쪽 위 */
 .item { position: relative; }
 .order { /* text-label-sm */
   position: absolute;

@@ -23,8 +23,7 @@ button.banner {
   outline-offset: 2px;
 }
 
-/* 글을 한 줄로 늘어놓는다. 감싸지 않은 글은 제 너비를 지키고(white-space: pre라 줄지 않는다),
-   .clip으로 감싼 조각만 남는 자리만큼 줄어 말줄임된다 */
+/* 감싸지 않은 텍스트는 white-space: pre로 줄지 않고, .clip 조각만 남는 너비만큼 줄어 말줄임된다 */
 .text {
   display: flex;
   flex: 1 1 auto;
@@ -33,7 +32,6 @@ button.banner {
   white-space: pre;
 }
 
-/* wrap: 글을 줄바꿈한다. 낱말 중간에서 끊지 않는다 */
 .text.wrap {
   display: block;
   white-space: normal;
@@ -41,7 +39,6 @@ button.banner {
   overflow-wrap: anywhere;
 }
 
-/* 글 앞 그림 묶음. 그림 크기는 쓰는 쪽이 정한다 */
 .media {
   display: flex;
   flex: none;

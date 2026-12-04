@@ -1,10 +1,9 @@
-/* 단추가 기대는 바깥 상자. 줄이 넘쳐도 이 상자는 부모 너비를 넘지 않는다 */
+/* 목록이 넘쳐도 부모 너비를 넘지 않도록 min-width: 0 */
 .root {
   position: relative;
   min-width: 0;
 }
 
-/* 화살표 단추는 줄 세로 가운데, 양 끝에 반쯤 걸쳐 선다. 칸을 덜 가린다 */
 .arrow {
   position: absolute;
   top: 50%;
@@ -14,7 +13,6 @@
 .prev { left: calc(var(--spacing-2) * -1); }
 .next { right: calc(var(--spacing-2) * -1); }
 
-/* 손가락으로 미는 기기에서는 세우지 않는다. 마우스(가리키는 기기)일 때만 선다 */
 @media (hover: none), (pointer: coarse) {
   .arrow { display: none; }
 }

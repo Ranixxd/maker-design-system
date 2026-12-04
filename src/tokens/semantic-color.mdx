@@ -32,7 +32,7 @@ border-color: var(--color-border-accent);      /* 쓰는 쪽 */
 새 토큰의 참조 단계는 옆 토큰을 보고 고른다. 쓰는 쪽 저장소가 아니라
 **여기서 정의해야** 두 메이커가 같은 값을 본다.
 
-2026-09-10에 `--color-border-accent`가 이 절차로 들어왔다. 선에 강조색이
+`--color-border-accent`가 이 절차로 들어왔다. 선에 강조색이
 필요했는데 `border`에 `default`와 `strong`밖에 없었다.
 
 ---
@@ -66,7 +66,7 @@ backdrop-filter: blur(var(--blur-overlay));
 
 <TextColorTable />
 
-`text-default`는 gray-900이었다가 **gray-800으로 한 단계 눅였다**(2026-09-06).
+`text-default`는 gray-900이었다가 **gray-800으로 한 단계 눅였다**.
 순검정에 가까우면 긴 글에서 눈이 빨리 지친다.
 
 ## Border
@@ -75,10 +75,9 @@ backdrop-filter: blur(var(--blur-overlay));
 
 ### 세 단계를 고르는 법
 
-**세 단계 모두 검정에 불투명도를 준 값이다**(2026-10-14). 회색 실선은 흰색이 아닌 면(연한 색 바탕, 사진)
+**세 단계 모두 검정에 불투명도를 준 값이다**. 회색 실선은 흰색이 아닌 면(연한 색 바탕, 사진)
 위에서 제 색을 주장해 붕 떠 보였다. 불투명도는 밑에 깔린 색을 남기면서 경계만 잡는다.
 그래서 그림 위에 얹는 선을 따로 두지 않는다(예전 `border-overlay`는 이때 걷고 `border-subtle`로 합쳤다).
-2026-10-27에 셋 다 한 단씩 연하게 했다(4·8·20%, 사용자). 선이 앞에 나서 보였다.
 
 | 토큰 | 값 | 쓰는 곳 |
 |---|---|---|
@@ -114,7 +113,7 @@ backdrop-filter: blur(var(--blur-overlay));
 계열에서 한 단계 진하게** 해서 구분을 또렷하게 하는 선이고, **`accent`는 상태를 말하는
 선**이다 — 고른 칩, 활성 탭, 편집기의 강조 안내선처럼 "지금 이것"을 가리킬 때 쓴다.
 
-**고른 항목은 `border-primary`, 입력·조작 중인 곳은 `border-focus`다**(2026-10-01). `accent`는 뉴트럴 톤과
+**고른 항목은 `border-primary`, 입력·조작 중인 곳은 `border-focus`다**. `accent`는 뉴트럴 톤과
 구분되는 강조가 필요할 때 쓰는 색인데, 고른 표시와 초점은 그만큼 강조될 자리가 아니다. 둘 다 `gray-900`을 참조한다.
 
 - `border-primary`: 고른 미리보기 칸, 고른 견본·칩의 테두리.
@@ -127,22 +126,22 @@ backdrop-filter: blur(var(--blur-overlay));
 부품이나 앱이 outline을 적으면 그쪽이 이긴다. 링 색을 부품마다 다시 적지 않는다.
 
 `border-accent`는 `bg-accent`(500)보다 한 단계 진한 **600을 참조한다.** 선은 글자보다 대비 기준이
-낮은데(3:1), 하늘색 때는 500이 흰 배경에서 2.77이라 그마저 못 넘어 600으로 두었다(2026-09-10).
-2026-09-29에 accent를 보라로 옮기면서 500도 3.61로 넘게 됐지만 `text-accent`와 같은 단계로 600(5.03)을 그대로 쓴다.
+낮은데(3:1), 하늘색 때는 500이 흰 배경에서 2.77이라 그마저 못 넘어 600으로 두었다.
+accent를 보라로 옮기면서 500도 3.61로 넘게 됐지만 `text-accent`와 같은 단계로 600(5.03)을 그대로 쓴다.
 `bg-accent`(채움)와 나란히 놓으면 선이 반 단계 진하지만, 40px 상자에서는 같은 보라로 읽힌다.
 
-`text-link`는 accent를 따라가지 않고 하늘색(`sky-700`)으로 남는다. 링크는 파랑이 관례다(2026-09-29).
+`text-link`는 accent를 따라가지 않고 하늘색(`sky-700`)으로 남는다. 링크는 파랑이 관례다.
 
 ## Icon
 
 <IconColorTable />
 
-## 배경·테두리 없는 단추의 상태색 (2026-10-26)
+## 배경·테두리 없는 버튼의 상태색
 
-**배경·테두리 없는 neutral 단추는 상태를 글자(아이콘)색으로 보인다**(2026-10-26 사용자). 같은 모양인 Button `accent`도 따른다.
-면이 없는 단추에 `bg-hover`·`bg-pressed`를 얹으면 없던 상자가 갑자기 생겨, 글자 하나가 상자로 바뀌어 보였다.
+**배경·테두리 없는 neutral 버튼은 상태를 글자(아이콘)색으로 보인다**. 같은 모양인 Button `accent`도 따른다.
+면이 없는 버튼에 `bg-hover`·`bg-pressed`를 얹으면 없던 상자가 갑자기 생겨, 글자 하나가 상자로 바뀌어 보였다.
 
-| 단추 | 기본 | hover | pressed |
+| 버튼 | 기본 | hover | pressed |
 |---|---|---|---|
 | Button `neutral` | `text-default` (gray-800) | `text-hover` (gray-600) | `text-pressed` (gray-500) |
 | Button `accent` | `text-accent` (violet-600) | `text-accent-hover` (violet-500) | `text-accent-pressed` (violet-400) |

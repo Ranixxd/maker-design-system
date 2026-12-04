@@ -3,13 +3,10 @@ import styles from './Toast.module.css';
 
 const ToastCtx = createContext(null);
 
-/* 사라지는 움직임이 끝난 뒤에 지운다. CSS의 --motion-duration-short(200ms)보다 조금 길게 둔다 */
+/* exit 트랜지션(--motion-duration-short)이 끝난 뒤 언마운트하도록 그보다 길게 둔다 */
 const EXIT_MS = 240;
-/* 맨 앞 하나와 그 뒤로 둘까지만 보인다. 그 뒤는 투명해져 자리를 기다린다 */
 const VISIBLE = 3;
 
-/* 두 번째 인자는 숫자(노출 시간)로도, 객체로도 받는다.
-   숫자를 먼저 쓰던 곳이 있어서 그 모양을 그대로 둔 채 옵션을 열었다 */
 function readOptions(options) {
   if (typeof options === 'number') return { duration: options, arrow: false };
   const { duration = 2100, arrow = false } = options || {};
@@ -36,8 +33,8 @@ export function ToastProvider({ children }) {
     }, duration);
   }, []);
 
-  /* 들어올 자리(enter)를 브라우저가 한 번 계산하게 한 뒤 제자리(idle)로 보낸다. 그래야 움직임이 생긴다.
-     requestAnimationFrame으로 미루면 뒤에 있는 탭에서 프레임이 멈춰 토스트가 안 보인 채 지나간다 */
+  /* enter 상태를 강제 리플로우로 한 번 그린 뒤 idle로 바꿔야 트랜지션이 돈다.
+     requestAnimationFrame은 백그라운드 탭에서 멈춰 토스트가 보이지 않고 지나가므로 쓰지 않는다 */
   useLayoutEffect(() => {
     const entering = items.filter(t => t.state === 'enter');
     if (!entering.length) return;
@@ -45,7 +42,7 @@ export function ToastProvider({ children }) {
     setItems(prev => prev.map(t => (t.state === 'enter' ? { ...t, state: 'idle' } : t)));
   }, [items]);
 
-  /* 뒤에 깔린 것은 맨 앞 것과 같은 크기로 맞춘다. 글 길이가 달라도 겹친 모서리가 가지런하다 */
+  /* 뒤 토스트를 맨 앞 토스트 크기에 맞춰 메시지 길이가 달라도 겹친 모서리가 맞게 한다 */
   const live = items.filter(t => t.state !== 'leave');
   const frontId = live.length ? live[live.length - 1].id : null;
   useLayoutEffect(() => {

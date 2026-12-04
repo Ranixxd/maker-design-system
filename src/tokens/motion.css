@@ -1,53 +1,34 @@
 :root {
-  /* ── Easing (Standard type only) ────────────────────────────────────────────
-     요소의 이동 방향(화면 유지·진입·이탈)에 따라 선택한다. */
+  /* ── Easing (Standard type only) ── */
 
-  /* 화면 안에서 시작·종료 — 상태 변화, 탭 전환, 토글 등 */
   --motion-easing-standard:            cubic-bezier(0.2, 0, 0, 1);
-  /* 화면 밖에서 진입 — 최고 속도로 시작해 부드럽게 착지 */
   --motion-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
-  /* 화면 밖으로 이탈 — 정지에서 시작해 최고 속도로 퇴장 */
   --motion-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
 
-  /* ── Duration (M3 full set) ─────────────────────────────────────────────────
-     무엇이 움직이나로 고른다. 단계는 넷이다(2026-09-19 다시 정리).
+  /* ── Duration (M3 full set) ── */
 
-       Short       요소 하나의 상태: hover·pressed·토글, 덮개 페이드, 팝오버
-       Medium      페이지 위에 뜨는 판: 모달·바텀시트·서랍 (진입 medium-2)
-       Long        페이지 단위: 페이지가 통째로 바뀌는 전환 (지금 쓰는 곳 없음)
-       Extra long  연출: 온보딩·첫 진입
-
-     판은 크더라도 Medium이다. 페이지 위에 잠깐 떠서 할 일을 받는 것이지 페이지가
-     바뀌는 것이 아니다. 바텀시트를 Long(0.5초)으로 두었더니 다 올라온 뒤에도 끝이
-     길게 끌려 느리게 읽혔다(2026-09-19).
-     이탈은 진입보다 한 단계 짧게 둔다. */
-
-  /* Short: 요소 하나의 상태 변화, 덮개 페이드, 팝오버, 이탈 */
   --motion-duration-short-1: 50ms;
   --motion-duration-short-2: 100ms;
   --motion-duration-short-3: 150ms;
   --motion-duration-short-4: 200ms;
 
-  /* Medium: 페이지 위에 뜨는 판. 모달·바텀시트·서랍 진입은 medium-2 */
   --motion-duration-medium-1: 250ms;
   --motion-duration-medium-2: 300ms;
   --motion-duration-medium-3: 350ms;
   --motion-duration-medium-4: 400ms;
 
-  /* Long: 페이지 단위 전환 */
   --motion-duration-long-1: 450ms;
   --motion-duration-long-2: 500ms;
   --motion-duration-long-3: 550ms;
   --motion-duration-long-4: 600ms;
 
-  /* Extra long: 연출. 온보딩·첫 진입 */
   --motion-duration-extra-long-1: 700ms;
   --motion-duration-extra-long-2: 800ms;
   --motion-duration-extra-long-3: 900ms;
   --motion-duration-extra-long-4: 1000ms;
 
-  /* ── Semantic aliases (기존 코드 호환) ─────────────────────────────── */
-  --motion-duration-short:  var(--motion-duration-short-4);   /* 200ms */
-  --motion-duration-medium: var(--motion-duration-medium-4);  /* 400ms */
-  --motion-duration-long:   var(--motion-duration-long-2);    /* 500ms */
+  /* ── Semantic aliases ── */
+  --motion-duration-short:  var(--motion-duration-short-4);
+  --motion-duration-medium: var(--motion-duration-medium-4);
+  --motion-duration-long:   var(--motion-duration-long-2);
 }
