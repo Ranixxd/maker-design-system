@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import ImageViewer from './ImageViewer';
 import Button from '../Button/Button';
+import SegmentedControl from '../SegmentedControl/SegmentedControl';
 
 export default {
   title: 'Components/ImageViewer',
@@ -16,7 +18,7 @@ export default {
 
 **구성**
 - 상단 바: 오른쪽 닫기, 왼쪽은 있으면 보조 기능(\`lead\`, ⋯ 메뉴 등)
-- 바디: 남은 높이를 다 쓴다. 내부는 저장 안내 > 이미지 > 내용 순서로 정해져 있다
+- 바디: 남은 높이를 다 쓴다. 내부는 저장 안내 > 이미지 위 슬롯 > 이미지 > 내용 순서로 정해져 있다
 - 푸터: 버튼 행(\`footer\`). 화면 하단에 고정된다
 
 **동작**
@@ -32,6 +34,7 @@ export default {
 | \`hint\` | 저장 안내. \`null\`이면 안 둔다 |
 | \`src\` / \`alt\` | 이미지. 없으면 이미지 없이 내용만 표시된다(삭제된 이미지) |
 | \`imageClassName\` | 이미지의 테두리·radius·배경(배경화면처럼 프레임이 있는 이미지). 크기는 건드리지 않는다 |
+| \`above\` | 저장 안내와 이미지 사이 슬롯. 이미지를 바꾸는 탭처럼 이미지보다 먼저 볼 것. 이미지는 이 슬롯을 뺀 영역에 맞춘다 |
 | \`caption\` | 이미지 아래 내용 한 줄(짤 제목 등) |
 | \`below\` | 이미지(와 caption) 바로 아래 슬롯. 광고처럼 결과물에 붙여 보일 것. 이미지는 이 슬롯을 뺀 영역에 맞춘다 |
 | \`meta\` | 이미지 하단 가운데에 겹쳐 표시되는 지표 한 줄(👀 · ❤️, 회차 · ❤️ 등) |
@@ -78,4 +81,22 @@ export const DeletedImage = {
       <ImageViewer label="명예의 짤" onClose={() => {}} hint={null} caption="삭제된 짤이에요." meta="10월 3일 회차 · ❤️ 15" />
     </div>
   ),
+};
+
+const 위슬롯 = () => {
+  const [os, setOs] = useState('mac');
+  return (
+    <div style={{ height: '100vh' }}>
+      <ImageViewer label="아이콘 저장" onClose={() => {}} hint={null}
+        src={그림(512, 512, os === 'mac' ? '#cdeffd' : '#ffe2ec')} alt="" /* @token-ok 샘플 이미지 색 */
+        above={<SegmentedControl label="운영체제" value={os} onChange={setOs}
+          items={[{ value: 'mac', label: '맥' }, { value: 'win', label: '윈도우' }]} />}
+        below={<Button variant="primary" size="md" style={{ width: '100%' }}>저장하기</Button>} />
+    </div>
+  );
+};
+
+export const WithAbove = {
+  name: 'above·below(이미지 위 탭, 아래 버튼)',
+  render: () => <위슬롯 />,
 };

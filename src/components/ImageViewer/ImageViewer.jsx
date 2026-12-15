@@ -14,6 +14,7 @@ export default function ImageViewer({
   alt = '',
   imageClassName,
   caption,
+  above,
   below,
   meta,
   footer,
@@ -68,7 +69,7 @@ export default function ImageViewer({
     ro.observe(stage);
     return () => ro.disconnect();
   }, [measure]);
-  useLayoutEffect(() => { measure(); }, [measure, src, hint, caption, below, meta]);
+  useLayoutEffect(() => { measure(); }, [measure, src, hint, above, caption, below, meta]);
 
   /* 내부 클릭이 스크림의 onClose로 버블링되지 않게 막는다 */
   const 멈춤 = (e) => e.stopPropagation();
@@ -85,6 +86,7 @@ export default function ImageViewer({
       <div className={styles.body}>
         <div ref={stageRef} className={styles.stage}>
           {hint && <p className={`text-body-sm ${styles.hint}`} onClick={멈춤}>{hint}</p>}
+          {above && <div className={styles.above} onClick={멈춤}>{above}</div>}
           {src ? (
             <div ref={figureRef} className={styles.figure} onClick={멈춤}>
               <img ref={imgRef} className={[styles.image, imageClassName].filter(Boolean).join(' ')} src={src} alt={alt}
