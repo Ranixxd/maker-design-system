@@ -21,24 +21,29 @@ export default function ColorPicker({
   onCopy,
 }) {
   const hex = toHex6(value) || '#000000';
-  /* 선택기 안의 임시 색. value가 바뀌면 따라간다 */
+  /* pick은 선택기 안의 임시 색, draft는 hex input 글자. 덜 입력한 값으로 색을 바꾸지 않게 둘을 나눈다.
+     draft는 입력할 때만 pick과 달라지고, 다른 경로(value, 채도·명도 영역, 색상 슬라이더, 붙여넣기, blur)는 show로 둘을 함께 바꾼다.
+     input 포커스나 blur로 동기화를 가르면 포커스를 옮기지 않는 환경에서 draft가 멈춘다 */
   const [pick, setPick] = useState(hex);
-  useEffect(() => { setPick(hex); }, [hex]);
-  /* hex input의 입력 중 텍스트. 덜 입력한 값으로 색을 바꾸지 않게 따로 둔다 */
   const [draft, setDraft] = useState(hex.slice(1).toUpperCase());
-  const [editing, setEditing] = useState(false);
-  useEffect(() => { if (!editing) setDraft(pick.slice(1).toUpperCase()); }, [pick, editing]);
+  const show = (c) => { setPick(c); setDraft(c.slice(1).toUpperCase()); };
+  useEffect(() => { show(hex); }, [hex]);
 
   const onDraft = (e) => {
     const t = e.target.value.replace(/[^0-9a-fA-F]/g, '').slice(0, 6).toUpperCase();
     setDraft(t);
     if (t.length === 6) setPick('#' + t.toLowerCase());
   };
+  /* maxLength가 붙여넣은 글자를 먼저 잘라 '#'이 붙은 일곱 자는 다섯 자리만 남는다. 색 코드로 읽히면 기본 붙여넣기 대신 통째로 받는다 */
+  const onPaste = (e) => {
+    const v = toHex6(e.clipboardData?.getData('text'));
+    if (!v) return;
+    e.preventDefault();
+    show(v);
+  };
   const settle = () => {
     const v = toHex6(draft) || pick;
-    setEditing(false);
-    setPick(v);
-    setDraft(v.slice(1).toUpperCase());
+    show(v);
     return v;
   };
   /* Clipboard API가 막힌 환경(비보안 컨텍스트·웹뷰)은 input을 선택해 execCommand('copy')로 대신한다. 그것도 실패하면 체크 표시를 하지 않는다 */
@@ -72,7 +77,8 @@ export default function ColorPicker({
             className={`text-body-md ${styles.hexInput}`}
             value={draft}
             onChange={onDraft}
-            onFocus={(e) => { setEditing(true); e.target.select(); }}
+            onPaste={onPaste}
+            onFocus={(e) => e.target.select()}
             onBlur={settle}
             onKeyDown={(e) => { if (e.key === 'Enter') { apply(settle()); e.currentTarget.blur(); } }}
             aria-label={`${label} hex 코드`}
@@ -86,7 +92,7 @@ export default function ColorPicker({
         </label>
         <Button variant="secondary" size="md" onClick={() => apply(pick)}>적용</Button>
       </div>
-      <HexColorPicker className={styles.picker} color={pick} onChange={(c) => setPick(c.toLowerCase())} aria-label={label} />
+      <HexColorPicker className={styles.picker} color={pick} onChange={(c) => show(c.toLowerCase())} aria-label={label} />
     </div>
   );
 }
