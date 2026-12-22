@@ -6,18 +6,19 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: `Popover 안에 들어가는 짧은 메뉴 항목.
+        component: `Popover와 바텀 시트·모달(LayerPopup) 안에 들어가는 짧은 메뉴 항목.
 
 화면을 채우는 목록의 항목은 ListItem을 쓴다. ListItem을 팝오버에 쓰면 팝오버가 의도보다 커진다.
-\`size\`는 곁에 붙어 뜬 팝오버 안이면 \`md\`, 화면을 덮는 Drawer 안이면 \`lg\`다.
+\`size\`는 팝오버·바텀 시트·모달 안이면 \`md\`, 화면을 덮는 Drawer 안이면 \`lg\`다.
+\`sm\`은 Drawer에서 \`lg\` 항목보다 한 단계 낮출 \`subtle\` 항목에만 쓴다.
 
 ### 앞 아이콘은 달지 않는다
 
 덕꾸 앱과 같게 텍스트만 둔다. 고를 것이 이미지면(말풍선 썸네일, 배경 비율 상자) 그 이미지만 \`leading\`에 둔다.
 
-### 여백 (md)
+### 여백 (sm, md)
 
-md 항목은 텍스트가 패널의 본문 여백 선에 그대로 맞춰진다. 항목마다 밖으로 빼거나 들이지 않는다.
+sm·md 항목은 텍스트가 패널의 본문 여백 선에 그대로 맞춰진다. 항목마다 밖으로 빼거나 들이지 않는다.
 
 ### 이름에 딸린 것 (sub)
 
@@ -40,7 +41,8 @@ DB의 데이터가 영구적으로 지워지는 일에만 쓴다. 되돌릴 수 
     },
   },
   argTypes: {
-    variant: { control: 'radio', options: ['normal', 'critical'] },
+    variant: { control: 'radio', options: ['normal', 'critical', 'subtle'] },
+    size: { control: 'radio', options: ['sm', 'md', 'lg'] },
   },
   decorators: [
     (Story) => (
@@ -80,7 +82,7 @@ export const Sizes = {
     <div style={{ display: 'grid', gap: 'var(--spacing-4)', width: 260 }}>
       <div>
         <p className="text-label-xs" style={{ margin: '0 0 4px', color: 'var(--color-text-secondary)' }}>
-          md — 곁에 붙어 뜬 팝오버 안
+          md — 팝오버·바텀 시트·모달 안
         </p>
         <MenuItem label="배경화면 초기화" />
       </div>
@@ -89,6 +91,12 @@ export const Sizes = {
           lg — 화면을 덮는 서랍 안
         </p>
         <MenuItem label="카톡테마 만들기" size="lg" />
+      </div>
+      <div>
+        <p className="text-label-xs" style={{ margin: '0 0 4px', color: 'var(--color-text-secondary)' }}>
+          sm — 서랍 안에서 한 단계 낮춘 항목
+        </p>
+        <MenuItem label="이용약관" size="sm" variant="subtle" />
       </div>
     </div>
   ),

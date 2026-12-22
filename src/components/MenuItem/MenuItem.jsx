@@ -1,5 +1,7 @@
 import styles from './MenuItem.module.css';
 
+const TEXT = { sm: 'text-label-md', md: 'text-label-lg', lg: 'text-label-lg' };
+
 export default function MenuItem({
   label,
   sub,
@@ -21,7 +23,7 @@ export default function MenuItem({
     >
       {leading && <span className={styles.leading}>{leading}</span>}
       <span className={styles.text}>
-        <span className={`text-label-${size === 'lg' ? 'lg' : 'md'}`}>{label}</span>
+        <span className={TEXT[size] || TEXT.md}>{label}</span>
         {sub !== undefined && <span className={`text-label-sm ${styles.sub}`}>{sub}</span>}
       </span>
       {trailing !== undefined && <span className={styles.trailing}>{trailing}</span>}

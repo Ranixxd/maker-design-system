@@ -38,8 +38,13 @@
 
 .subtle { color: var(--color-text-secondary); }
 
-.md {
+.sm {
   min-height: var(--spacing-12);
+  padding: var(--spacing-3) 0;
+}
+
+.md {
+  min-height: calc(var(--spacing-12) + var(--spacing-2));
   padding: var(--spacing-3) 0;
 }
 
