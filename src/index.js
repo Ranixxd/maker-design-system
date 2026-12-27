@@ -60,5 +60,6 @@ export { Switch } from './components/Switch/index.js';
 export { default as SelectTile, tileFillClass, tileCoverClass } from './components/SelectTile/index.js';
 export { SelectGrid, SelectGridItem } from './components/SelectGrid/index.js';
 export { ToastProvider, useToast } from './components/Toast/index.js';
+export { default as TopNav, TopNavItem } from './components/TopNav/index.js';
 export { default as CropBox } from './components/CropBox/index.js';
 export { default as ObjectBox, useObjectDrag, createObjectDrag, boxHit, boxToWorld, snapAngle } from './components/ObjectBox/index.js';

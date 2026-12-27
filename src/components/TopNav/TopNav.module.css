@@ -1,0 +1,93 @@
+:global(:root) {
+  --top-nav-height: calc(var(--spacing-12) + var(--spacing-1) + env(safe-area-inset-top, 0px));
+}
+
+.root {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  gap: var(--spacing-3);
+  height: var(--top-nav-height);
+  padding: env(safe-area-inset-top, 0px) var(--spacing-5) 0;
+  background: var(--color-bg-default);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.logo,
+.trailing {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+.trailing { margin-inline-start: auto; }
+
+.nav {
+  --fade: 32px;
+  min-width: 0;
+  /* overflow-x만 주면 overflow-y도 auto가 된다. 항목의 선이 root의 border 위에 겹치게 1px 내린다 */
+  margin-bottom: -1px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav[data-more-start],
+.nav[data-more-end] {
+  --mask: linear-gradient(to right, transparent, #000 var(--fade-start, 0px), #000 calc(100% - var(--fade-end, 0px)), transparent); /* @token-ok mask는 알파만 쓴다 */
+  -webkit-mask-image: var(--mask);
+  mask-image: var(--mask);
+}
+.nav[data-more-start] { --fade-start: var(--fade); }
+.nav[data-more-end] { --fade-end: var(--fade); }
+
+.list {
+  display: flex;
+  gap: 2px;
+  width: max-content;
+  height: 100%;
+}
+
+.item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding-inline: var(--spacing-2);
+  border-block: 2px solid transparent;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--motion-duration-short) var(--motion-easing-standard);
+}
+@media (hover: hover) {
+  .item:hover { color: var(--color-text-default); }
+}
+.item[aria-current='page'] {
+  color: var(--color-text-default);
+  font-weight: var(--font-weight-semibold);
+  border-bottom-color: var(--color-text-default);
+}
+/* nav의 overflow에 포커스 링이 잘리지 않게 안쪽에 그린다 */
+.item:focus-visible { outline-offset: -2px; }
+
+.leading {
+  flex: none;
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+}
+.leading > * { width: 100%; height: 100%; }
+
+@media (max-width: 768px) {
+  .root { padding-inline: var(--spacing-3); }
+}
+@media (max-width: 430px) {
+  .root { gap: var(--spacing-2); }
+  .item { padding-inline: var(--spacing-1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .item { transition: none; }
+}
