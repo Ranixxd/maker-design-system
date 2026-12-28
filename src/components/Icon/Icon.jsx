@@ -32,6 +32,14 @@ import {
 const X = createLucideIcon('x', [['path', { d: 'M18 6 6 18M6 6l12 12', key: 'x' }]]);
 const Plus = createLucideIcon('plus', [['path', { d: 'M5 12h14M12 5v14', key: 'plus' }]]);
 
+/* 설치된 lucide-react(1.37.0)에 없는 아이콘. path는 Lucide 1.96.0의 rows-2-plus-bottom 그대로다 */
+const Rows2PlusBottom = createLucideIcon('rows-2-plus-bottom', [
+  ['path', { d: 'M12 22v-6', key: 'v' }],
+  ['path', { d: 'M18.464 21H19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h.535', key: 'frame' }],
+  ['path', { d: 'M21 12H3', key: 'row' }],
+  ['path', { d: 'M9 19h6', key: 'h' }],
+]);
+
 const ICONS = {
   Home, Palette, Bell, Settings,
   ChevronRight, ChevronLeft, ChevronDown,
@@ -49,6 +57,7 @@ const ICONS = {
   Heart, Repeat,
   ScanFace, BicepsFlexed, Footprints,
   Cookie,
+  Rows2PlusBottom,
 };
 
 const SIZES = { sm: 20, md: 24 };

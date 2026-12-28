@@ -74,6 +74,7 @@ export const CommonIcons = {
       'Heart', 'Repeat',
       'ScanFace', 'BicepsFlexed', 'Footprints',
       'Cookie',
+      'Rows2PlusBottom',
     ];
     return (
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
