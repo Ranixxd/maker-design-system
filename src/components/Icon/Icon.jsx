@@ -25,6 +25,7 @@ import {
   Heart, Repeat,
   ScanFace, BicepsFlexed, Footprints,
   Cookie,
+  Funnel,
   createLucideIcon,
 } from 'lucide-react';
 
@@ -57,6 +58,7 @@ const ICONS = {
   Heart, Repeat,
   ScanFace, BicepsFlexed, Footprints,
   Cookie,
+  Funnel,
   Rows2PlusBottom,
 };
 
