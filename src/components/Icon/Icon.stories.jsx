@@ -74,7 +74,7 @@ export const CommonIcons = {
       'Heart', 'Repeat',
       'ScanFace', 'BicepsFlexed', 'Footprints',
       'Cookie',
-      'Funnel',
+      'SlidersHorizontal',
       'Rows2PlusBottom',
     ];
     return (
