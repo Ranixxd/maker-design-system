@@ -34,21 +34,25 @@ export default function ColorPalette({
   size = 'md',
   align = 'start',
   label,
+  colorLabel = '색',
+  customLabel = '색 직접 고르기',
   className,
 }) {
+  const named = (l) => (typeof l === 'function' ? l(label) : label + ' ' + l);
   const custom = value != null && !colors.some((c) => c.value === value);
   const hasCustom = picker || customTile;
   const tile = hasCustom && (
-    <SelectTile size={size} label={label + ' 색 직접 고르기'} selected={custom} fill="rainbow" />
+    <SelectTile size={size} label={named(customLabel)} selected={custom} fill="rainbow" />
   );
   const opt = picker === true ? {} : picker || {};
   return (
-    <SelectRow leading={photo ? <PhotoTile size={size} {...photo} label={photo.label || label + ' 사진'} /> : leading} label={label + ' 색'} align={align} className={className}>
+    <SelectRow leading={photo ? <PhotoTile size={size} {...photo} label={photo.label || label + ' 사진'} /> : leading} label={named(colorLabel)} align={align} className={className}>
       {colors.map((c) => (
         <SelectTile key={c.value} size={size} label={label + ' ' + c.label} selected={value === c.value} fill={c.value} onClick={() => onChange?.(c.value)} />
       ))}
       {tile && (picker
-        ? <ColorPickerPopup trigger={tile} value={value || opt.start || '#ffffff'} onChange={onChange} title={opt.title || label + ' 색'} />
+        ? <ColorPickerPopup trigger={tile} value={value || opt.start || '#ffffff'} onChange={onChange} title={opt.title || named(colorLabel)}
+            applyLabel={opt.applyLabel} hexLabel={opt.hexLabel} copyLabel={opt.copyLabel} closeLabel={opt.closeLabel} />
         : customTile(tile))}
     </SelectRow>
   );

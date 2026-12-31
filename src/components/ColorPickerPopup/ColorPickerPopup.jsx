@@ -30,6 +30,10 @@ export default function ColorPickerPopup({
   onCopy,
   side = 'top',
   align = 'end',
+  applyLabel,
+  hexLabel,
+  copyLabel,
+  closeLabel,
 }) {
   const mobile = useIsMobile();
   const [own, setOwn] = useState(false);
@@ -41,7 +45,10 @@ export default function ColorPickerPopup({
   onOpenRef.current = onOpen;
   const onPopover = useCallback((o) => { if (o) onOpenRef.current?.(); }, []);
 
-  const picker = <ColorPicker value={value} onChange={onChange} label={title} empty={empty} onCopy={onCopy} />;
+  const picker = (
+    <ColorPicker value={value} onChange={onChange} label={title} empty={empty} onCopy={onCopy}
+      applyLabel={applyLabel} hexLabel={hexLabel} copyLabel={copyLabel} />
+  );
 
   if (trigger && !mobile) {
     return (
@@ -56,7 +63,7 @@ export default function ColorPickerPopup({
         onClick: (e) => { trigger.props.onClick?.(e); onOpen?.(); setOpen(true); },
       })}
       {typeof document !== 'undefined' && createPortal(
-        <LayerPopup isOpen={open} onClose={() => setOpen(false)} title={title} mobileType="sheet">{picker}</LayerPopup>,
+        <LayerPopup isOpen={open} onClose={() => setOpen(false)} title={title} closeLabel={closeLabel} mobileType="sheet">{picker}</LayerPopup>,
         document.body,
       )}
     </>

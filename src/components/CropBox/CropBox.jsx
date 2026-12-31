@@ -17,6 +17,7 @@ export default function CropBox({
   barSide = 'below',
   dragging = false,
   radius,
+  barLabel = '자르기',
   className,
 }) {
   const ref = useRef(null);
@@ -60,7 +61,7 @@ export default function CropBox({
         <rect className={styles.line} x={x + half} y={y + half} width={Math.max(0, w - CROP_LINE)} height={Math.max(0, h - CROP_LINE)} />
         {hs.map(([hx, hy, hw, hh], i) => <rect key={i} className={styles.handle} x={hx} y={hy} width={hw} height={hh} />)}
       </svg>
-      {bar && <BoxBar actions={actions} onAction={onAction} at={bar} label="자르기" />}
+      {bar && <BoxBar actions={actions} onAction={onAction} at={bar} label={barLabel} />}
     </div>
   );
 }

@@ -22,6 +22,7 @@ export default {
 - **스포이드는 없다.**
 - \`value\`에 세 자리 hex를 주면 여섯 자리로 늘려 받는다. 여덟 자리(불투명도 포함)는 받지 않는다
 - LayerPopup·Popover 밖에서 쓰면 [적용]은 onChange만 부르고 닫을 것이 없다
+- 다른 언어 화면에서는 \`applyLabel\`([적용])·\`hexLabel\`(hex 입력 필드 이름)·\`copyLabel\`(복사 버튼 이름)을 넘긴다. \`hexLabel\`은 텍스트면 \`label\` 뒤에 붙고, 어순이 다르면 \`(label) => 완성된 이름\` 함수를 준다
 
 **어디에 띄우나**
 - \`ColorPickerPopup\`으로 띄운다. 데스크톱은 누른 버튼 옆 Popover, 모바일은 LayerPopup 시트다. 사용처가 팝오버·시트를 따로 짜지 않는다

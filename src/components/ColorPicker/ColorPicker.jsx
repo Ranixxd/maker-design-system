@@ -16,6 +16,9 @@ export default function ColorPicker({
   value,
   onChange,
   label = '색상',
+  applyLabel = '적용',
+  hexLabel = 'hex 코드',
+  copyLabel = 'hex 코드 복사',
   className,
   empty = false,
   onCopy,
@@ -81,16 +84,16 @@ export default function ColorPicker({
             onFocus={(e) => e.target.select()}
             onBlur={settle}
             onKeyDown={(e) => { if (e.key === 'Enter') { apply(settle()); e.currentTarget.blur(); } }}
-            aria-label={`${label} hex 코드`}
+            aria-label={typeof hexLabel === 'function' ? hexLabel(label) : `${label} ${hexLabel}`}
             inputMode="text"
             autoCapitalize="characters"
             autoComplete="off"
             spellCheck={false}
             maxLength={6}
           />
-          <IconButton icon={copied ? 'Check' : 'Copy'} size="sm" variant="neutral-weak" aria-label="hex 코드 복사" onClick={copy} />
+          <IconButton icon={copied ? 'Check' : 'Copy'} size="sm" variant="neutral-weak" aria-label={copyLabel} onClick={copy} />
         </label>
-        <Button variant="secondary" size="md" onClick={() => apply(pick)}>적용</Button>
+        <Button variant="secondary" size="md" onClick={() => apply(pick)}>{applyLabel}</Button>
       </div>
       <HexColorPicker className={styles.picker} color={pick} onChange={(c) => show(c.toLowerCase())} aria-label={label} />
     </div>

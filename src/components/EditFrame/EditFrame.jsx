@@ -11,7 +11,7 @@ const fits = (accept, file) => !accept || accept.split(',').some((a) => {
   return t.endsWith('/*') ? file.type.startsWith(t.slice(0, -1)) : file.type === t;
 });
 
-function EmptyBox({ title, description = '사진을 올려주세요', accept = 'image/*', onPick, onReject, more, alt, busy = false }) {
+function EmptyBox({ title, description = '사진을 올려주세요', accept = 'image/*', onPick, onReject, more, alt, busy = false, photoLabel = '내 사진', busyLabel = '불러오는 중' }) {
   const input = useRef(null);
   const [over, setOver] = useState(false);
   const take = (file) => {
@@ -26,7 +26,7 @@ function EmptyBox({ title, description = '사진을 올려주세요', accept = '
       onDragOver={(e) => { e.preventDefault(); setOver(true); }}
       onDragLeave={() => setOver(false)}
       onDrop={(e) => { e.preventDefault(); setOver(false); take(e.dataTransfer.files && e.dataTransfer.files[0]); }}>
-      {busy ? <Spinner size="md" label="불러오는 중" /> : (
+      {busy ? <Spinner size="md" label={busyLabel} /> : (
         <>
           <span className="text-heading-xs">{title}</span>
           {description && <span className={`text-body-md ${styles.emptyGuide}`}>{description}</span>}
@@ -40,7 +40,7 @@ function EmptyBox({ title, description = '사진을 올려주세요', accept = '
         <Popover portal side="bottom" align="start" label={title} trigger={box} panelClassName={styles.emptyMenu}>
           {(close) => (
             <>
-              <MenuItem label="내 사진" onClick={() => { close(false); open(); }} />
+              <MenuItem label={photoLabel} onClick={() => { close(false); open(); }} />
               {more.map((m) => <MenuItem key={m.label} label={m.label} onClick={() => { close(false); m.onClick(); }} />)}
             </>
           )}
@@ -48,7 +48,7 @@ function EmptyBox({ title, description = '사진을 올려주세요', accept = '
       ) : box}
       {alt && (
         <button type="button" className={`${styles.empty} ${styles.emptyAlt}`} onClick={alt.onClick} disabled={wait}>
-          {alt.busy ? <Spinner size="md" label="불러오는 중" /> : <span className="text-heading-xs">{alt.title}</span>}
+          {alt.busy ? <Spinner size="md" label={busyLabel} /> : <span className="text-heading-xs">{alt.title}</span>}
         </button>
       )}
       <input ref={input} type="file" accept={accept} hidden
