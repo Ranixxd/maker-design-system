@@ -59,6 +59,7 @@ export default function LayerPopup({
   initialSnap = 'auto',
   snapPoints = null,
   closeable = true,
+  closeLabel = '닫기',
 
   dim = true,
 
@@ -285,7 +286,7 @@ export default function LayerPopup({
                 {title && <Title size="sm" align="center" icon={titleIcon} action={titleAction} description={description} className={styles.title}>{title}</Title>}
                 {headerEnd
                   ? <div className={styles.headerEnd}>{headerEnd}</div>
-                  : closeable && <IconButton icon="X" size="md" className={styles.closeBtn} onClick={onClose} aria-label="닫기" />}
+                  : closeable && <IconButton icon="X" size="md" className={styles.closeBtn} onClick={onClose} aria-label={closeLabel} />}
               </div>
             )}
           </div>
@@ -295,7 +296,7 @@ export default function LayerPopup({
             {title && <Title size="sm" align="center" icon={titleIcon} action={titleAction} description={description} className={styles.title}>{title}</Title>}
             {headerEnd
               ? <div className={styles.headerEnd}>{headerEnd}</div>
-              : closeable && <IconButton icon="X" size="md" className={styles.closeBtn} onClick={onClose} aria-label="닫기" />}
+              : closeable && <IconButton icon="X" size="md" className={styles.closeBtn} onClick={onClose} aria-label={closeLabel} />}
           </div>
         )}
 

@@ -23,6 +23,7 @@ export default {
 
 **클릭 가능 여부**
 - \`onClick\` 있음 — 이미지 불러오기 트리거. 버튼으로 동작한다(Tab 포커스, Enter/Space로 실행).
+  - \`alt\`가 없으면 \`uploadLabel\`(기본 '이미지 불러오기')이 스크린 리더 이름이 된다
 - \`onClick\` 없음 — 읽기 전용 미리보기. 읽기 전용이면 \`onClick\`을 넘기지 않는다.
 
 **size**

@@ -30,7 +30,7 @@ export default {
 - \`picker\`를 주면 맨 끝에 무지개 타일(색 직접 고르기)이 표시된다. 샘플 밖의 색이 선택된 값이면 그 타일이 선택 상태가 된다. **색을 골라도 무지개 그대로 둔다**
 - 무지개 타일을 누르면 팔레트가 \`ColorPickerPopup\`을 띄운다. 데스크톱은 \`Popover\`, 폰은 \`LayerPopup\` 시트. [적용]을 누르면 닫힌다.
   \`picker\`는 \`true\` 또는 \`{ start, title }\`. \`start\`는 선택된 색이 없을 때(\`null\`) 선택기가 열리는 값이다.
-  \`title\`은 선택기 이름이고, 없으면 \`label\` 뒤에 " 색"을 붙인 이름이다.
+  \`title\`은 선택기 이름이고, 없으면 \`colorLabel\`로 만든 이름이다("배경 색").
   브라우저 기본 선택기(\`input type="color"\`)는 쓰지 않는다
 - \`customTile={(tile) => …}\`은 선택기를 사용처가 직접 띄워야 할 때만 쓴다. 새로 쓰는 곳은 \`picker\`를 쓴다
 - \`picker\`가 있으면 \`customTile\`은 무시한다
@@ -42,6 +42,8 @@ export default {
   사진을 쓰는 동안은 \`value\`를 \`null\`로 두어 색 타일이 선택 상태가 되지 않게 한다. \`photo\`가 있으면 \`leading\`은 무시한다
 - \`align="center"\`: 공간이 남을 때 가운데로 모은다. 편집 화면 캔버스 위에 뜨는 바처럼 툴바와 가운데를 맞출 때 쓴다(SelectRow와 같다)
 - \`label\`은 스크린 리더가 읽는 이름 앞말이다. "배경"이면 "배경 분홍", "배경 색 직접 고르기"
+- 다른 언어 화면에서는 \`colorLabel\`(행과 선택기 이름, 기본 '색')·\`customLabel\`(무지개 타일 이름, 기본 '색 직접 고르기')을 넘긴다. 텍스트면 \`label\` 뒤에 붙고, 어순이 다르면 \`(label) => 완성된 이름\` 함수를 준다.
+  선택기 안의 글은 \`picker\`에 \`applyLabel\`·\`hexLabel\`·\`copyLabel\`·\`closeLabel\`로(\`ColorPickerPopup\`과 같다), 사진 타일 이름은 \`photo.label\`로 넘긴다
 
 **타일에 이미지가 드는 행**(말풍선 샘플의 색 갈아끼우기처럼 색 대신 이미지 미리보기를 고르는 행)은 이 팔레트가 아니라 \`SelectRow\` + \`SelectTile\`로 구성하고,
 끝에 같은 직접 고르기 타일(\`fill="rainbow"\`, 색을 골라도 무지개 그대로)을 둔다.

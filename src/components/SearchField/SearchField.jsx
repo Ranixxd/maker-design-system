@@ -6,6 +6,7 @@ const SearchField = forwardRef(function SearchField({
   value,
   onChange,
   onClear,
+  clearLabel = '지우기',
   placeholder,
   className,
   ...inputProps
@@ -25,7 +26,7 @@ const SearchField = forwardRef(function SearchField({
         {...inputProps}
       />
       {onClear && has !== false && (
-        <button type="button" className={styles.clear} aria-label="지우기" onClick={onClear}>
+        <button type="button" className={styles.clear} aria-label={clearLabel} onClick={onClear}>
           <span className={styles.clearDot} aria-hidden="true"><Icon name="X" size="sm" strokeWidth={3} className={styles.clearX} /></span>
         </button>
       )}

@@ -8,7 +8,7 @@ export default function BottomCta({ like, children, position = 'fixed', width = 
       <div className={styles.inner}>
         {like && (
           <Button ref={like.ref} variant="neutral" className={styles.like}
-            aria-label="좋아요" aria-pressed={!!like.pressed} onClick={like.onClick}>{like.icon}</Button>
+            aria-label={like.label ?? '좋아요'} aria-pressed={!!like.pressed} onClick={like.onClick}>{like.icon}</Button>
         )}
         {children}
       </div>

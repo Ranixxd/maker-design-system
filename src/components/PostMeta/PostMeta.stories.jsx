@@ -21,6 +21,8 @@ export default {
 - 내용은 넘긴 줄바꿈 그대로 보인다
 - \`time\`은 텍스트나 \`<time>\` 요소를 넘긴다. \`takesLabel\`은 이어 만든 수 뒤에 붙는 텍스트다(예: '명이 이어 만들었어요')
 - 좋아요·이어 만들기는 \`likes\`·\`takes\`·\`takesLabel\` 값으로 넘기면 PostMeta가 \`StatLine\`으로 렌더링한다
+  - 지표의 스크린 리더 이름을 바꾸는 \`likesAriaLabel\`·\`takesAriaLabel\`도 \`StatLine\`에 그대로 넘긴다
+- 최애 명찰의 앞말은 \`favoriteLabel\`(기본 '최애')로 바꾼다. 텍스트면 뒤에 ": 이름"이 붙고, 형식이 다르면 \`(favorite) => 완성된 글\` 함수를 준다
 - \`avatar\`가 \`undefined\`면 사진 영역을 두지 않는다(사진을 보이지 않는 기간·서비스). 빈 문자열이면 \`avatarFallback\` 이미지
 - SNS·[⋯]는 사용처가 렌더링해 넘긴다. 좋아요·이어 만들기가 아닌 지표가 생기면 \`stats\`로 렌더링해 넘긴다(주면 값 대신 표시된다)
 - [⋯]는 \`IconButton size="sm"\`(neutral)과 \`Popover align="end"\`를 쓴다

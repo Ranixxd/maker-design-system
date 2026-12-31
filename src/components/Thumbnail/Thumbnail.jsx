@@ -1,6 +1,6 @@
 import styles from './Thumbnail.module.css';
 
-export default function Thumbnail({ src, alt = '', size = 'sm', onClick, className }) {
+export default function Thumbnail({ src, alt = '', size = 'sm', onClick, uploadLabel = '이미지 불러오기', className }) {
   const filled = Boolean(src);
   const interactive = Boolean(onClick);
 
@@ -25,7 +25,7 @@ export default function Thumbnail({ src, alt = '', size = 'sm', onClick, classNa
       onKeyDown={handleKeyDown}
       role={interactive ? 'button' : undefined}
       tabIndex={interactive ? 0 : undefined}
-      aria-label={interactive ? alt || '이미지 불러오기' : undefined}
+      aria-label={interactive ? alt || uploadLabel : undefined}
     >
       {src && <img src={src} alt={alt} />}
     </div>

@@ -11,18 +11,21 @@ export default function PostMeta({
   likes,
   takes,
   takesLabel,
+  likesAriaLabel,
+  takesAriaLabel,
   stats,
   name,
   avatar,
   avatarFallback,
   favorite,
+  favoriteLabel = '최애',
   sns,
   more,
   className,
 }) {
   const 묶음1 = title || body || time;
   const 지표 = stats || ((likes != null || takes != null)
-    ? <StatLine likes={likes} takes={takes} takesLabel={takesLabel} /> : null);
+    ? <StatLine likes={likes} takes={takes} takesLabel={takesLabel} likesAriaLabel={likesAriaLabel} takesAriaLabel={takesAriaLabel} /> : null);
   return (
     <div className={[styles.meta, className].filter(Boolean).join(' ')}>
       {묶음1 && (
@@ -36,7 +39,7 @@ export default function PostMeta({
         <p className={`text-body-sm ${styles.by}`}>
           {avatar !== undefined && <Avatar size="sm" src={avatar} fallback={avatarFallback} className={styles.avatar} />}
           <span className={styles.name}>{name}</span>
-          {favorite && <Badge>최애: {favorite}</Badge>}
+          {favorite && <Badge>{typeof favoriteLabel === 'function' ? favoriteLabel(favorite) : <>{favoriteLabel}: {favorite}</>}</Badge>}
         </p>
         {sns && <div className={`text-body-sm ${styles.sns}`}>{sns}</div>}
       </div>

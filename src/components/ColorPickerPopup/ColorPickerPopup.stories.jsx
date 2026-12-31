@@ -22,6 +22,7 @@ export default {
 - \`trigger\` 없이 \`open\`·\`onOpenChange\`로만 열 수도 있다(메뉴 항목에서 여는 곳). 그때는 화면 크기와 상관없이 \`LayerPopup\`이다
 - \`trigger\`는 ref를 받을 수 있어야 한다. \`open\`을 주지 않으면 내부 상태로 열고 닫는다
 - \`onCopy\`: hex 필드의 [복사] 뒤 한 번 불린다. \`ColorPicker\`에 그대로 넘긴다
+- \`applyLabel\`·\`hexLabel\`·\`copyLabel\`은 \`ColorPicker\`에, \`closeLabel\`(시트의 닫기 버튼 이름)은 \`LayerPopup\`에 그대로 넘긴다
         `,
       },
     },

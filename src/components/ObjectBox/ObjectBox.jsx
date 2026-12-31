@@ -17,6 +17,7 @@ export default function ObjectBox({
   barSide = 'below',
   dragging = false,
   guide = null,
+  barLabel = '고른 개체',
   className,
 }) {
   const ref = useRef(null);
@@ -64,7 +65,7 @@ export default function ObjectBox({
         {showRot && <line className={styles.line} x1={tp.x} y1={tp.y} x2={rp.x} y2={rp.y} />}
         {dots.map((p, i) => <circle key={i} className={styles.dot} cx={p.x} cy={p.y} r={DOT_R - LINE / 2} />)}
       </svg>
-      {bar && <BoxBar actions={actions} onAction={onAction} at={bar} label="고른 개체" />}
+      {bar && <BoxBar actions={actions} onAction={onAction} at={bar} label={barLabel} />}
     </div>
   );
 }
