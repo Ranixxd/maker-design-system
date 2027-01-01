@@ -7,7 +7,7 @@
 
 | 쓰는 곳 | 어떻게 받나 |
 |---|---|
-| 웹 — 카톡테마·배경화면 메이커 | `web/`이 npm `github:Ranixxd/maker-design-system`으로 받는다. 빌드 없이 나가는 페이지는 루트 `tokens/`의 토큰 CSS 사본을 링크한다 |
+| 웹 — 테마 메이커·배경화면 메이커 | `web/`이 npm `github:Ranixxd/maker-design-system`으로 받는다. 빌드 없이 나가는 페이지는 루트 `tokens/`의 토큰 CSS 사본을 링크한다 |
 | 앱 — 덕꾸 (`dukku`) | npm의 `maker-design-system/native`: 토큰만 받는다. 부품과 규칙은 앱 스토리북에 따로 있다(아래 "앱과 같이 쓰는 것은 토큰뿐이다") |
 
 **push만으로는 어느 쪽에도 안 간다.** 쓰는 쪽 `package-lock.json`에 커밋 해시가 박혀 있고,

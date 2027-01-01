@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": false,
   "type": "module",
-  "description": "카톡테마 메이커와 배경화면 메이커가 함께 쓰는 디자인 시스템",
+  "description": "테마 메이커와 배경화면 메이커가 함께 쓰는 디자인 시스템",
   "files": [
     "dist",
     "src"
