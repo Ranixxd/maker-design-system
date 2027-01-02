@@ -1,6 +1,6 @@
 /* full-bleed. 100vw는 스크롤바 폭을 포함해 가로로 넘치므로 100cqw를 쓴다.
    부모 컨테이너가 가운데 정렬이라 50% - 50cqw가 페이지 왼쪽 끝이다 */
-.foot {
+.section {
   --wave-h: 16px;
   --wave-w: 120px;
   --bleed-l: calc(50% - 50cqw);
@@ -11,10 +11,10 @@
 }
 
 /* 100cqw의 기준 컨테이너 */
-:global(body):has(.foot) { container-type: inline-size; }
+:global(body):has(.section) { container-type: inline-size; }
 
 /* 물결 mask. round로 반복 폭을 조정해 양 끝이 주기 끝에서 맞는다 */
-.foot::before {
+.section::before {
   content: '';
   position: absolute;
   top: 0;
@@ -28,7 +28,7 @@
 }
 
 /* box-shadow로 배경을 페이지 아래 여백까지 늘린다. box-shadow는 스크롤 길이를 늘리지 않는다 */
-.foot::after {
+.section::after {
   content: '';
   position: absolute;
   z-index: -1;

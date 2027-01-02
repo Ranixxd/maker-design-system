@@ -1,0 +1,19 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2) var(--spacing-3);
+}
+
+.link {
+  color: var(--color-text-tertiary);
+  text-decoration: none;
+}
+.link:hover { text-decoration: underline; }
+
+.onMuted .link { color: var(--color-text-secondary); }
